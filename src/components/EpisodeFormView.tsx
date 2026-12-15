@@ -16,6 +16,7 @@ import type {
   TauliahStatus,
 } from '../types';
 import { BLUEPRINT_LIMITS } from '../types';
+import { STATUS_DISPLAY_LABELS } from '../data/seedData';
 
 interface EpisodeFormViewProps {
   existingEpisode?: Episode;
@@ -88,7 +89,7 @@ export const EpisodeFormView: React.FC<EpisodeFormViewProps> = ({
     if (file) {
       setMemoTitle(file.name);
       if (!memoUrl) {
-        setMemoUrl(`#fail-${file.name}`);
+        setMemoUrl(`#file-${file.name}`);
       }
     }
   };
@@ -154,20 +155,20 @@ export const EpisodeFormView: React.FC<EpisodeFormViewProps> = ({
             onClick={onCancel}
             className="hover:text-on-surface transition-colors"
           >
-            Jadual Siaran
+            Broadcast Schedule
           </button>
           <ChevronRight className="w-4 h-4" />
-          <span className="text-primary">Rekod Episod</span>
+          <span className="text-primary">Episode Record</span>
         </div>
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div>
             <h2 className="font-display text-2xl md:text-[32px] md:leading-[40px] font-bold text-on-surface">
               {existingEpisode
-                ? `Sunting Episod: ${existingEpisode.episodeNo}`
-                : 'Tambah / Sunting Episod'}
+                ? `Edit Episode: ${existingEpisode.episodeNo}`
+                : 'Add / Edit Episode'}
             </h2>
             <p className="text-sm text-on-surface-variant mt-1">
-              Pengurusan rekod siaran, kandungan dalil, tauliah panelis, dan deliverables teknikal TV3 & TV9.
+              Manage broadcast records, dalil content, panelist credentials, and TV3 & TV9 technical deliverables.
             </p>
           </div>
         </div>
@@ -175,7 +176,7 @@ export const EpisodeFormView: React.FC<EpisodeFormViewProps> = ({
 
       {/* Episode Form */}
       <form id="episodeForm" onSubmit={handleSubmit} className="space-y-6 pb-24">
-        {/* Seksyen 1: Maklumat Siaran */}
+        {/* Section 1: Broadcast Information */}
         <section className="bg-surface-container border border-outline-variant rounded-xl p-6 space-y-6">
           <div className="flex items-center gap-3 border-b border-outline-variant pb-4">
             <div className="w-9 h-9 rounded-lg bg-primary-container/15 border border-primary/30 flex items-center justify-center text-primary shrink-0">
@@ -183,10 +184,10 @@ export const EpisodeFormView: React.FC<EpisodeFormViewProps> = ({
             </div>
             <div>
               <h3 className="font-display text-xl font-semibold text-on-surface">
-                1. Maklumat Siaran
+                1. Broadcast Information
               </h3>
               <p className="text-xs text-on-surface-variant">
-                Tarikh siaran rasmi, nombor episod, jenis rakaman dan status semasa.
+                Official air date, episode number, recording type, and current status.
               </p>
             </div>
           </div>
@@ -197,7 +198,7 @@ export const EpisodeFormView: React.FC<EpisodeFormViewProps> = ({
                 htmlFor="tarikhMasihi"
                 className="block text-xs font-semibold text-on-surface-variant mb-2"
               >
-                Tarikh Masihi <span className="text-error">*</span>
+                Gregorian Date <span className="text-error">*</span>
               </label>
               <input
                 id="tarikhMasihi"
@@ -214,7 +215,7 @@ export const EpisodeFormView: React.FC<EpisodeFormViewProps> = ({
                 htmlFor="tarikhHijrah"
                 className="block text-xs font-semibold text-on-surface-variant mb-2"
               >
-                Tarikh Hijrah
+                Hijri Date
               </label>
               <input
                 id="tarikhHijrah"
@@ -222,7 +223,7 @@ export const EpisodeFormView: React.FC<EpisodeFormViewProps> = ({
                 maxLength={BLUEPRINT_LIMITS.DATE_HIJRAH_MAX}
                 value={dateHijrah}
                 onChange={(e) => setDateHijrah(e.target.value)}
-                placeholder="cth: 14 Ramadan 1448H"
+                placeholder="e.g., 14 Ramadan 1448H"
                 className="w-full bg-surface-container-lowest border border-outline-variant rounded-lg px-3.5 py-2.5 text-sm text-on-surface placeholder:text-outline focus:outline-none focus:ring-2 focus:ring-primary-container focus:border-primary-container transition-all"
               />
             </div>
@@ -232,7 +233,7 @@ export const EpisodeFormView: React.FC<EpisodeFormViewProps> = ({
                 htmlFor="noEpisod"
                 className="block text-xs font-semibold text-on-surface-variant mb-2"
               >
-                No. Episod <span className="text-error">*</span>
+                Episode No. <span className="text-error">*</span>
               </label>
               <input
                 id="noEpisod"
@@ -241,21 +242,21 @@ export const EpisodeFormView: React.FC<EpisodeFormViewProps> = ({
                 maxLength={BLUEPRINT_LIMITS.EPISODE_NO_MAX}
                 value={episodeNo}
                 onChange={(e) => setEpisodeNo(e.target.value)}
-                placeholder="cth: Ep 129"
+                placeholder="e.g., Ep 129"
                 className="w-full bg-surface-container-lowest border border-outline-variant rounded-lg px-3.5 py-2.5 text-sm text-on-surface placeholder:text-outline focus:outline-none focus:ring-2 focus:ring-primary-container focus:border-primary-container transition-all font-mono"
               />
             </div>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2">
-            {/* Jenis Siaran */}
+            {/* Broadcast Type */}
             <div>
               <span className="block text-xs font-semibold text-on-surface-variant mb-2.5">
-                Jenis Siaran
+                Broadcast Type
               </span>
               <div
                 role="radiogroup"
-                aria-label="Jenis Siaran"
+                aria-label="Broadcast Type"
                 className="grid grid-cols-2 sm:grid-cols-4 gap-2.5"
               >
                 {(['LIVE', 'RECORDED', 'REPEAT', 'STANDBY'] as BroadcastType[]).map(
@@ -288,7 +289,7 @@ export const EpisodeFormView: React.FC<EpisodeFormViewProps> = ({
                     htmlFor="tarikhRakam"
                     className="block text-xs font-semibold text-on-surface-variant mb-1.5"
                   >
-                    Tarikh Rakaman Studio (cth: 16/11)
+                    Studio Recording Date (e.g., 16/11)
                   </label>
                   <input
                     id="tarikhRakam"
@@ -296,21 +297,21 @@ export const EpisodeFormView: React.FC<EpisodeFormViewProps> = ({
                     maxLength={BLUEPRINT_LIMITS.RECORDED_DATE_MAX}
                     value={recordedDate}
                     onChange={(e) => setRecordedDate(e.target.value)}
-                    placeholder="cth: 16/11"
+                    placeholder="e.g., 16/11"
                     className="w-full bg-surface-container-lowest border border-outline-variant rounded-lg px-3 py-2 text-sm text-on-surface focus:outline-none focus:ring-2 focus:ring-primary-container"
                   />
                 </div>
               )}
             </div>
 
-            {/* Status Episod */}
+            {/* Episode Status */}
             <div>
               <span className="block text-xs font-semibold text-on-surface-variant mb-2.5">
-                Status Episod
+                Episode Status
               </span>
               <div
                 role="radiogroup"
-                aria-label="Status Episod"
+                aria-label="Episode Status"
                 className="grid grid-cols-1 sm:grid-cols-3 gap-2.5"
               >
                 {(
@@ -345,7 +346,7 @@ export const EpisodeFormView: React.FC<EpisodeFormViewProps> = ({
                             : 'bg-surface-container-lowest border-outline-variant text-on-surface-variant hover:text-on-surface'
                         }`}
                       >
-                        {st}
+                        {STATUS_DISPLAY_LABELS[st]}
                       </div>
                     </label>
                   );
@@ -355,7 +356,7 @@ export const EpisodeFormView: React.FC<EpisodeFormViewProps> = ({
           </div>
         </section>
 
-        {/* Seksyen 2: Kandungan */}
+        {/* Section 2: Content */}
         <section className="bg-surface-container border border-outline-variant rounded-xl p-6 space-y-6">
           <div className="flex items-center gap-3 border-b border-outline-variant pb-4">
             <div className="w-9 h-9 rounded-lg bg-primary-container/15 border border-primary/30 flex items-center justify-center text-primary shrink-0">
@@ -363,10 +364,10 @@ export const EpisodeFormView: React.FC<EpisodeFormViewProps> = ({
             </div>
             <div>
               <h3 className="font-display text-xl font-semibold text-on-surface">
-                2. Kandungan
+                2. Content
               </h3>
               <p className="text-xs text-on-surface-variant">
-                Tajuk perbincangan, sinopsis ringkas dan rujukan nas al-Quran / Hadis.
+                Discussion topic, brief synopsis, and Quran / Hadith scriptural references.
               </p>
             </div>
           </div>
@@ -377,7 +378,7 @@ export const EpisodeFormView: React.FC<EpisodeFormViewProps> = ({
                 htmlFor="tajukEpisod"
                 className="block text-xs font-semibold text-on-surface-variant mb-2"
               >
-                Tajuk Episod <span className="text-error">*</span>
+                Episode Topic <span className="text-error">*</span>
               </label>
               <input
                 id="tajukEpisod"
@@ -386,7 +387,7 @@ export const EpisodeFormView: React.FC<EpisodeFormViewProps> = ({
                 maxLength={BLUEPRINT_LIMITS.TITLE_MAX}
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
-                placeholder="Masukkan tajuk penuh episod..."
+                placeholder="Enter full episode topic..."
                 className="w-full bg-surface-container-lowest border border-outline-variant rounded-lg px-3.5 py-2.5 text-sm text-on-surface placeholder:text-outline focus:outline-none focus:ring-2 focus:ring-primary-container focus:border-primary-container transition-all"
               />
             </div>
@@ -396,7 +397,7 @@ export const EpisodeFormView: React.FC<EpisodeFormViewProps> = ({
                 htmlFor="sinopsis"
                 className="block text-xs font-semibold text-on-surface-variant mb-2"
               >
-                Sinopsis Perbincangan
+                Discussion Synopsis
               </label>
               <textarea
                 id="sinopsis"
@@ -404,7 +405,7 @@ export const EpisodeFormView: React.FC<EpisodeFormViewProps> = ({
                 maxLength={BLUEPRINT_LIMITS.SYNOPSIS_MAX}
                 value={synopsis}
                 onChange={(e) => setSynopsis(e.target.value)}
-                placeholder="Nyatakan sinopsis topik dan poin utama perbincangan..."
+                placeholder="Provide topic synopsis and key talking points..."
                 className="w-full bg-surface-container-lowest border border-outline-variant rounded-lg px-3.5 py-3 text-sm text-on-surface placeholder:text-outline focus:outline-none focus:ring-2 focus:ring-primary-container focus:border-primary-container transition-all resize-y"
               />
             </div>
@@ -414,21 +415,21 @@ export const EpisodeFormView: React.FC<EpisodeFormViewProps> = ({
                 htmlFor="dalilRefs"
                 className="block text-xs font-semibold text-on-surface-variant mb-2"
               >
-                Rujukan Dalil Al-Quran & Hadis (satu rujukan setiap baris)
+                Quran & Hadith Dalil References (one reference per line)
               </label>
               <textarea
                 id="dalilRefs"
                 rows={3}
                 value={dalilText}
                 onChange={(e) => setDalilText(e.target.value)}
-                placeholder="Surah Al-Baqarah, Ayat 183: Kewajipan berpuasa ke atas orang beriman..."
+                placeholder="Surah Al-Baqarah, Ayat 183: ..."
                 className="w-full bg-surface-container-lowest border border-outline-variant rounded-lg px-3.5 py-3 text-sm text-on-surface placeholder:text-outline focus:outline-none focus:ring-2 focus:ring-primary-container focus:border-primary-container transition-all resize-y"
               />
             </div>
           </div>
         </section>
 
-        {/* Seksyen 3: Panelis & Krew */}
+        {/* Section 3: Panelists & Crew */}
         <section className="bg-surface-container border border-outline-variant rounded-xl p-6 space-y-6">
           <div className="flex items-center gap-3 border-b border-outline-variant pb-4">
             <div className="w-9 h-9 rounded-lg bg-primary-container/15 border border-primary/30 flex items-center justify-center text-primary shrink-0">
@@ -436,10 +437,10 @@ export const EpisodeFormView: React.FC<EpisodeFormViewProps> = ({
             </div>
             <div>
               <h3 className="font-display text-xl font-semibold text-on-surface">
-                3. Panelis & Krew
+                3. Panelists & Crew
               </h3>
               <p className="text-xs text-on-surface-variant">
-                Maklumat penceramah jemputan, status tauliah negeri serta krew penerbitan.
+                Guest speaker details, state tauliah verification, and production crew.
               </p>
             </div>
           </div>
@@ -450,7 +451,7 @@ export const EpisodeFormView: React.FC<EpisodeFormViewProps> = ({
                 htmlFor="namaPanelis"
                 className="block text-xs font-semibold text-on-surface-variant mb-2"
               >
-                Nama Panelis <span className="text-error">*</span>
+                Panelist Name <span className="text-error">*</span>
               </label>
               <input
                 id="namaPanelis"
@@ -459,7 +460,7 @@ export const EpisodeFormView: React.FC<EpisodeFormViewProps> = ({
                 maxLength={BLUEPRINT_LIMITS.PANEL_NAME_MAX}
                 value={panelName}
                 onChange={(e) => setPanelName(e.target.value)}
-                placeholder="cth: Ustaz Dato' Dr. Ahmad..."
+                placeholder="e.g., Ustaz Dato' Dr. Ahmad..."
                 className="w-full bg-surface-container-lowest border border-outline-variant rounded-lg px-3.5 py-2.5 text-sm text-on-surface placeholder:text-outline focus:outline-none focus:ring-2 focus:ring-primary-container focus:border-primary-container transition-all"
               />
             </div>
@@ -469,7 +470,7 @@ export const EpisodeFormView: React.FC<EpisodeFormViewProps> = ({
                 htmlFor="statusTauliah"
                 className="block text-xs font-semibold text-on-surface-variant mb-2"
               >
-                Status Tauliah
+                Tauliah Status
               </label>
               <select
                 id="statusTauliah"
@@ -479,8 +480,8 @@ export const EpisodeFormView: React.FC<EpisodeFormViewProps> = ({
                 }
                 className="w-full bg-surface-container-lowest border border-outline-variant rounded-lg px-3.5 py-2.5 text-sm text-on-surface focus:outline-none focus:ring-2 focus:ring-primary-container focus:border-primary-container transition-all"
               >
-                <option value="Tauliah Sah">Tauliah Sah (Disemak)</option>
-                <option value="Belum Lengkap">Belum Lengkap (Perlu Pengesahan)</option>
+                <option value="Tauliah Sah">Valid Tauliah (Verified)</option>
+                <option value="Belum Lengkap">Incomplete (Needs Verification)</option>
               </select>
             </div>
 
@@ -489,7 +490,7 @@ export const EpisodeFormView: React.FC<EpisodeFormViewProps> = ({
                 htmlFor="namaDai"
                 className="block text-xs font-semibold text-on-surface-variant mb-2"
               >
-                Da'i / Pengacara
+                Da'i / Host
               </label>
               <input
                 id="namaDai"
@@ -497,7 +498,7 @@ export const EpisodeFormView: React.FC<EpisodeFormViewProps> = ({
                 maxLength={BLUEPRINT_LIMITS.DAI_NAME_MAX}
                 value={daiName}
                 onChange={(e) => setDaiName(e.target.value)}
-                placeholder="cth: Da'i Izzhar"
+                placeholder="e.g., Da'i Izzhar"
                 className="w-full bg-surface-container-lowest border border-outline-variant rounded-lg px-3.5 py-2.5 text-sm text-on-surface placeholder:text-outline focus:outline-none focus:ring-2 focus:ring-primary-container focus:border-primary-container transition-all"
               />
             </div>
@@ -515,14 +516,14 @@ export const EpisodeFormView: React.FC<EpisodeFormViewProps> = ({
                 maxLength={BLUEPRINT_LIMITS.PRODUCER_NAME_MAX}
                 value={producerName}
                 onChange={(e) => setProducerName(e.target.value)}
-                placeholder="Nama penerbit bertugas"
+                placeholder="Assigned producer name"
                 className="w-full bg-surface-container-lowest border border-outline-variant rounded-lg px-3.5 py-2.5 text-sm text-on-surface placeholder:text-outline focus:outline-none focus:ring-2 focus:ring-primary-container focus:border-primary-container transition-all"
               />
             </div>
           </div>
         </section>
 
-        {/* Seksyen 4: Client & Teknikal */}
+        {/* Section 4: Client & Technical */}
         <section className="bg-surface-container border border-outline-variant rounded-xl p-6 space-y-6">
           <div className="flex items-center gap-3 border-b border-outline-variant pb-4">
             <div className="w-9 h-9 rounded-lg bg-primary-container/15 border border-primary/30 flex items-center justify-center text-primary shrink-0">
@@ -530,10 +531,10 @@ export const EpisodeFormView: React.FC<EpisodeFormViewProps> = ({
             </div>
             <div>
               <h3 className="font-display text-xl font-semibold text-on-surface">
-                4. Client & Teknikal
+                4. Client & Technical
               </h3>
               <p className="text-xs text-on-surface-variant">
-                Penajaan slot, kod material penyiaran TV3/TV9, CTA dan dokumen pematuhan.
+                Slot sponsorship, TV3/TV9 broadcast Material IDs, CTA instructions, and compliance documents.
               </p>
             </div>
           </div>
@@ -544,7 +545,7 @@ export const EpisodeFormView: React.FC<EpisodeFormViewProps> = ({
                 htmlFor="pilihClient"
                 className="block text-xs font-semibold text-on-surface-variant mb-2"
               >
-                Pilih Client
+                Select Client
               </label>
               <select
                 id="pilihClient"
@@ -552,7 +553,7 @@ export const EpisodeFormView: React.FC<EpisodeFormViewProps> = ({
                 onChange={(e) => setClientName(e.target.value)}
                 className="w-full bg-surface-container-lowest border border-outline-variant rounded-lg px-3.5 py-2.5 text-sm text-on-surface focus:outline-none focus:ring-2 focus:ring-primary-container focus:border-primary-container transition-all"
               >
-                <option value="">-- Tiada Tajaan (Slot Dalaman) --</option>
+                <option value="">-- No Sponsor (Internal Slot) --</option>
                 {clientChoices.map((c) => (
                   <option key={c} value={c}>
                     {c}
@@ -566,7 +567,7 @@ export const EpisodeFormView: React.FC<EpisodeFormViewProps> = ({
                 htmlFor="materialId"
                 className="block text-xs font-semibold text-on-surface-variant mb-2"
               >
-                Material ID TV3 & TV9
+                TV3 & TV9 Material ID
               </label>
               <input
                 id="materialId"
@@ -574,7 +575,7 @@ export const EpisodeFormView: React.FC<EpisodeFormViewProps> = ({
                 maxLength={BLUEPRINT_LIMITS.MATERIAL_ID_MAX}
                 value={materialId}
                 onChange={(e) => setMaterialId(e.target.value)}
-                placeholder="cth: HD3L26000812 / HD6326001640"
+                placeholder="e.g., HD3L26000812 / HD6326001640"
                 className="w-full bg-surface-container-lowest border border-outline-variant rounded-lg px-3.5 py-2.5 text-sm text-on-surface placeholder:text-outline focus:outline-none focus:ring-2 focus:ring-primary-container focus:border-primary-container transition-all font-mono"
               />
             </div>
@@ -585,7 +586,7 @@ export const EpisodeFormView: React.FC<EpisodeFormViewProps> = ({
               htmlFor="catatanCta"
               className="block text-xs font-semibold text-on-surface-variant mb-2"
             >
-              Catatan CTA / Deliverables
+              CTA / Deliverables Notes
             </label>
             <textarea
               id="catatanCta"
@@ -593,14 +594,14 @@ export const EpisodeFormView: React.FC<EpisodeFormViewProps> = ({
               maxLength={BLUEPRINT_LIMITS.DELIVERABLES_NOTE_MAX}
               value={deliverablesNote}
               onChange={(e) => setDeliverablesNote(e.target.value)}
-              placeholder="Sertakan arahan lower-third, QR kod sumbangan, atau keperluan penaja..."
+              placeholder="Include lower-third instructions, donation QR code details, or sponsor requirements..."
               className="w-full bg-surface-container-lowest border border-outline-variant rounded-lg px-3.5 py-2.5 text-sm text-on-surface placeholder:text-outline focus:outline-none focus:ring-2 focus:ring-primary-container focus:border-primary-container transition-all resize-y"
             />
           </div>
 
           <div>
             <label className="block text-xs font-semibold text-on-surface-variant mb-2">
-              Pautan Memo / Dokumen (PDF)
+              Memo / Document Link (PDF)
             </label>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <input
@@ -623,11 +624,11 @@ export const EpisodeFormView: React.FC<EpisodeFormViewProps> = ({
                       memoTitle ? 'text-on-surface' : 'text-on-surface-variant'
                     }`}
                   >
-                    {memoTitle || 'Muat naik fail PDF...'}
+                    {memoTitle || 'Upload PDF file...'}
                   </span>
                 </div>
                 <span className="text-[11px] font-semibold text-primary bg-primary-container/15 px-2.5 py-1 rounded shrink-0">
-                  Pilih Fail
+                  Choose File
                 </span>
                 <input
                   id="muatNaikPdf"
@@ -647,7 +648,7 @@ export const EpisodeFormView: React.FC<EpisodeFormViewProps> = ({
                 className="w-4 h-4 rounded border-outline-variant bg-surface-container-lowest text-primary-container focus:ring-primary-container"
               />
               <span className="text-sm text-on-surface">
-                Dokumen memo & skrip telah disemak lengkap
+                Memo & script documents verified complete
               </span>
             </label>
           </div>
@@ -658,7 +659,7 @@ export const EpisodeFormView: React.FC<EpisodeFormViewProps> = ({
       <footer className="sticky bottom-16 lg:bottom-0 z-30 bg-surface-container-low/95 backdrop-blur border-t border-outline-variant -mx-4 sm:-mx-6 lg:-mx-8 px-4 sm:px-6 lg:px-8 py-4">
         <div className="max-w-5xl mx-auto flex items-center justify-between gap-4">
           <span className="hidden sm:inline-block text-xs text-on-surface-variant">
-            Semua perubahan akan diselaraskan ke sistem penjadualan TV3 & TV9.
+            All changes will sync with the TV3 & TV9 scheduling system.
           </span>
           <div className="flex items-center gap-3 w-full sm:w-auto justify-end">
             <button
@@ -666,7 +667,7 @@ export const EpisodeFormView: React.FC<EpisodeFormViewProps> = ({
               onClick={onCancel}
               className="px-5 py-2.5 rounded-lg bg-surface-container border border-outline-variant text-on-surface text-sm font-medium hover:bg-surface-container-high transition-all duration-150 active:scale-[0.98]"
             >
-              Batal
+              Cancel
             </button>
             <button
               type="submit"
@@ -675,7 +676,7 @@ export const EpisodeFormView: React.FC<EpisodeFormViewProps> = ({
               className="px-6 py-2.5 rounded-lg bg-primary-container text-on-primary-container text-sm font-semibold hover:bg-primary disabled:opacity-60 transition-all duration-150 active:scale-[0.98] inline-flex items-center gap-2"
             >
               <Save className="w-4 h-4" />
-              <span>{isSaving ? 'Menyimpan...' : 'Simpan Episod'}</span>
+              <span>{isSaving ? 'Saving...' : 'Save Episode'}</span>
             </button>
           </div>
         </div>

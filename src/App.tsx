@@ -27,6 +27,7 @@ import {
   handleFirestoreError,
   OperationType,
 } from './firebase';
+import { STATUS_DISPLAY_LABELS } from './data/seedData';
 import type {
   AppView,
   BroadcastType,
@@ -202,18 +203,18 @@ export default function App() {
   const handleSignIn = async () => {
     try {
       await signInWithPopup(auth, googleProvider);
-      showToast('Berjaya log masuk ke Studio Awan.');
+      showToast('Signed in to Cloud Studio.');
     } catch (error) {
       const msg = error instanceof Error ? error.message : String(error);
       if (!msg.includes('popup-closed-by-user')) {
-        showToast('Log masuk Google dibatalkan atau gagal.');
+        showToast('Google sign-in was cancelled or failed.');
       }
     }
   };
 
   const handleSignOut = async () => {
     await signOut(auth);
-    showToast('Log keluar berjaya.');
+    showToast('Signed out successfully.');
   };
 
   const handleSeedCloudDemo = async () => {
@@ -248,7 +249,7 @@ export default function App() {
 
       await batch.commit();
       setUserSeeded(true);
-      showToast('10 rekod contoh TV3 & TV9 berjaya dimuatkan!');
+      showToast('10 sample TV3 & TV9 records loaded!');
     } catch (error) {
       handleFirestoreError(error, OperationType.WRITE, 'episodes');
     }
@@ -300,7 +301,7 @@ export default function App() {
     } else {
       setEpisodes((prev) => [{ ...payload, id: newId }, ...prev]);
     }
-    showToast('Episod baharu berjaya disimpan ke jadual.');
+    showToast('New episode saved to schedule.');
   };
 
   const handleSaveEpisode = async (
@@ -364,7 +365,7 @@ export default function App() {
       });
     }
 
-    showToast('Rekod episod berjaya disimpan ke Arkib Siaran.');
+    showToast('Episode record saved to Archive.');
     setView({
       name: 'episode-detail',
       episodeId: targetId,
@@ -391,7 +392,7 @@ export default function App() {
         prev.map((ep) => (ep.id === episodeId ? { ...ep, status } : ep))
       );
     }
-    showToast(`Status dikemas kini kepada "${status}".`);
+    showToast(`Status updated to "${STATUS_DISPLAY_LABELS[status]}".`);
   };
 
   const handleToggleMemoComplete = async (
@@ -420,8 +421,8 @@ export default function App() {
     }
     showToast(
       memoComplete
-        ? 'Memo disahkan lengkap.'
-        : 'Memo ditandakan perlu semakan.'
+        ? 'Memo verified complete.'
+        : 'Memo marked as needing review.'
     );
   };
 
@@ -436,7 +437,7 @@ export default function App() {
     } else {
       setEpisodes((prev) => prev.filter((ep) => ep.id !== episodeId));
     }
-    showToast('Rekod episod dipadamkan.');
+    showToast('Episode record deleted.');
     setView({ name: 'schedule' });
   };
 
@@ -489,7 +490,7 @@ export default function App() {
         return [{ ...payload, id: targetId }, ...prev];
       });
     }
-    showToast('Maklumat client & baki slot berjaya disimpan.');
+    showToast('Client & slot balance saved.');
   };
 
   const activeSection: 'schedule' | 'archive' | 'clients' =
@@ -527,13 +528,13 @@ export default function App() {
       />
 
       <main className="lg:pl-64 min-h-screen px-4 sm:px-6 lg:px-8 py-6 lg:py-8 pb-24 lg:pb-12">
-        {/* Cloud Sync Status Strip (subtle, actionable) */}
+        {/* Cloud Sync Status Strip */}
         {authReady && !user && (
           <div className="max-w-7xl mx-auto mb-6 flex flex-wrap items-center justify-between gap-3 px-4 py-2.5 rounded-xl bg-surface-container border border-outline-variant">
             <div className="flex items-center gap-2.5 text-xs text-on-surface-variant">
               <Cloud className="w-4 h-4 text-primary shrink-0" />
               <span>
-                Mod pratonton tempatan aktif. Log masuk Google untuk menyegerakkan jadual dan slot ke pangkalan data awan.
+                Local preview mode active. Sign in with Google to sync schedules and slots to the cloud database.
               </span>
             </div>
             <button
@@ -542,7 +543,7 @@ export default function App() {
               className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-primary-container text-on-primary-container text-xs font-semibold hover:bg-primary transition-colors whitespace-nowrap"
             >
               <LogIn className="w-3.5 h-3.5" />
-              <span>Log Masuk Google</span>
+              <span>Sign In with Google</span>
             </button>
           </div>
         )}
@@ -557,7 +558,7 @@ export default function App() {
               <div className="flex items-center gap-2.5 text-sm text-on-surface">
                 <Database className="w-4 h-4 text-primary shrink-0" />
                 <span>
-                  Ruang kerja awan anda masih kosong. Muatkan set data contoh Tanyalah Ustaz (7 episod & 3 client) untuk bermula.
+                  Your cloud workspace is empty. Load the Tanyalah Ustaz sample dataset (7 episodes & 3 clients) to get started.
                 </span>
               </div>
               <button
@@ -565,7 +566,7 @@ export default function App() {
                 onClick={handleSeedCloudDemo}
                 className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-primary-container text-on-primary-container text-xs font-semibold hover:bg-primary transition-colors whitespace-nowrap"
               >
-                <span>Muat Data Contoh</span>
+                <span>Load Sample Data</span>
               </button>
             </div>
           )}
@@ -646,14 +647,14 @@ export default function App() {
             {view.name === 'episode-detail' && !activeEpisode && (
               <div className="max-w-xl mx-auto bg-surface-container border border-outline-variant rounded-xl p-8 text-center space-y-4">
                 <p className="text-base font-semibold text-on-surface">
-                  Episod tidak ditemui
+                  Episode not found
                 </p>
                 <button
                   type="button"
                   onClick={() => setView({ name: 'schedule' })}
                   className="px-4 py-2 rounded-lg bg-primary-container text-on-primary-container text-sm font-semibold"
                 >
-                  Kembali ke Jadual
+                  Back to Schedule
                 </button>
               </div>
             )}

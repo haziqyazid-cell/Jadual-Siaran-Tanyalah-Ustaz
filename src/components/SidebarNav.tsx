@@ -34,9 +34,9 @@ export const SidebarNav: React.FC<SidebarNavProps> = ({
     label: string;
     icon: React.ComponentType<{ className?: string }>;
   }[] = [
-    { id: 'schedule', label: 'Jadual Siaran', icon: CalendarDays },
-    { id: 'archive', label: 'Arkib & Carian', icon: Archive },
-    { id: 'clients', label: 'Client & Slot', icon: Handshake },
+    { id: 'schedule', label: 'Broadcast Schedule', icon: CalendarDays },
+    { id: 'archive', label: 'Archive & Search', icon: Archive },
+    { id: 'clients', label: 'Clients & Slots', icon: Handshake },
   ];
 
   const initials = user?.displayName
@@ -69,7 +69,7 @@ export const SidebarNav: React.FC<SidebarNavProps> = ({
           </div>
 
           {/* Navigation Links */}
-          <nav aria-label="Navigasi Utama" className="space-y-1.5">
+          <nav aria-label="Main Navigation" className="space-y-1.5">
             {navItems.map((item) => {
               const Icon = item.icon;
               const isActive = activeSection === item.id;
@@ -101,7 +101,7 @@ export const SidebarNav: React.FC<SidebarNavProps> = ({
             className="w-full flex items-center justify-center gap-2 bg-primary-container hover:bg-primary text-on-primary-container text-sm font-semibold py-2.5 px-4 rounded-lg transition-all duration-150 active:scale-[0.98] whitespace-nowrap"
           >
             <Plus className="w-4 h-4 shrink-0" />
-            <span>Tambah Episod</span>
+            <span>Add Episode</span>
           </button>
 
           <div className="flex items-center justify-between gap-2 px-2.5 py-2 rounded-lg bg-surface-container/70 border border-outline-variant/60">
@@ -109,7 +109,7 @@ export const SidebarNav: React.FC<SidebarNavProps> = ({
               {user?.photoURL ? (
                 <img
                   src={user.photoURL}
-                  alt={user.displayName || 'Profil Studio'}
+                  alt={user.displayName || 'Studio Profile'}
                   referrerPolicy="no-referrer"
                   className="w-8 h-8 rounded-full object-cover shrink-0 border border-outline-variant"
                 />
@@ -124,10 +124,10 @@ export const SidebarNav: React.FC<SidebarNavProps> = ({
                 </p>
                 <p className="text-[11px] text-on-surface-variant truncate">
                   {user
-                    ? 'Awan Disambungkan'
+                    ? 'Cloud Connected'
                     : authReady
-                    ? 'Pratonton Tempatan'
-                    : 'Menyemak Akses...'}
+                    ? 'Local Preview'
+                    : 'Checking Access...'}
                 </p>
               </div>
             </div>
@@ -137,8 +137,8 @@ export const SidebarNav: React.FC<SidebarNavProps> = ({
                 <button
                   type="button"
                   onClick={onSignOut}
-                  title="Log Keluar"
-                  aria-label="Log Keluar"
+                  title="Sign Out"
+                  aria-label="Sign Out"
                   className="p-1.5 rounded-lg text-on-surface-variant hover:text-error hover:bg-surface-container-high transition-colors shrink-0"
                 >
                   <LogOut className="w-4 h-4" />
@@ -147,8 +147,8 @@ export const SidebarNav: React.FC<SidebarNavProps> = ({
                 <button
                   type="button"
                   onClick={onSignIn}
-                  title="Log Masuk Google"
-                  aria-label="Log Masuk Google"
+                  title="Sign In with Google"
+                  aria-label="Sign In with Google"
                   className="p-1.5 rounded-lg text-primary hover:bg-surface-container-high transition-colors shrink-0"
                 >
                   <LogIn className="w-4 h-4" />
@@ -159,9 +159,9 @@ export const SidebarNav: React.FC<SidebarNavProps> = ({
         </div>
       </aside>
 
-      {/* Mobile BottomNavBar (Height: 64px <= 15% mobile viewport) */}
+      {/* Mobile BottomNavBar */}
       <nav
-        aria-label="Navigasi Mudah Alih"
+        aria-label="Mobile Navigation"
         className="fixed bottom-0 left-0 w-full z-50 flex lg:hidden justify-around items-center px-2 h-16 bg-surface-container-low border-t border-outline-variant"
       >
         {navItems.map((item) => {

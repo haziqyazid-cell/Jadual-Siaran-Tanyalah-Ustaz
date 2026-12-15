@@ -18,7 +18,7 @@ export class ErrorBoundary extends React.Component<
   static getDerivedStateFromError(error: Error): ErrorBoundaryState {
     return {
       hasError: true,
-      errorMessage: error.message || 'Berlaku ralat yang tidak dijangka.',
+      errorMessage: error.message || 'An unexpected error occurred.',
     };
   }
 
@@ -29,12 +29,12 @@ export class ErrorBoundary extends React.Component<
   render() {
     if (this.state.hasError) {
       let friendlyMessage =
-        'Maaf, sambungan atau pemprosesan data menghadapi masalah sementara.';
+        'Sorry, a temporary connection or data processing issue occurred.';
       try {
         const parsed = JSON.parse(this.state.errorMessage);
         if (parsed?.error?.includes('Missing or insufficient permissions')) {
           friendlyMessage =
-            'Akses pangkalan data disekat oleh peraturan keselamatan. Sila pastikan anda telah log masuk dengan akaun Google yang sah.';
+            'Database access was denied by security rules. Please make sure you are signed in with a valid Google account.';
         } else if (parsed?.error) {
           friendlyMessage = parsed.error;
         }
@@ -51,7 +51,7 @@ export class ErrorBoundary extends React.Component<
               </div>
               <div>
                 <h1 className="font-display text-lg font-bold text-on-surface">
-                  Ralat Aplikasi
+                  Application Error
                 </h1>
                 <p className="text-xs text-on-surface-variant">
                   Arkib Siaran — Tanyalah Ustaz Hub
@@ -67,7 +67,7 @@ export class ErrorBoundary extends React.Component<
               className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-primary-container text-on-primary-container text-sm font-semibold hover:brightness-110 transition-all"
             >
               <RotateCcw className="w-4 h-4" />
-              <span>Muat Semula Halaman</span>
+              <span>Reload Page</span>
             </button>
           </div>
         </div>

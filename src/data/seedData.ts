@@ -1,4 +1,15 @@
-import type { Client, Episode } from '../types';
+import type { Client, Episode, EpisodeStatus, TauliahStatus } from '../types';
+
+export const STATUS_DISPLAY_LABELS: Record<EpisodeStatus, string> = {
+  'Belum Bersiaran': 'Unbroadcasted',
+  'Telah Rakam': 'Recorded',
+  'Telah Bersiaran': 'Broadcasted',
+};
+
+export const TAULIAH_DISPLAY_LABELS: Record<TauliahStatus, string> = {
+  'Tauliah Sah': 'Valid Tauliah',
+  'Belum Lengkap': 'Incomplete',
+};
 
 export const SEED_EPISODES: Omit<Episode, 'ownerId' | 'createdAt' | 'updatedAt'>[] = [
   {
@@ -22,7 +33,7 @@ export const SEED_EPISODES: Omit<Episode, 'ownerId' | 'createdAt' | 'updatedAt'>
     producerName: 'Fauzana',
     clientName: 'MUSIL',
     materialId: 'HD3L26000805 / HD6326001631',
-    deliverablesNote: 'Selesai paparan kapsul pembukaan dan segmen penutup tajaan.',
+    deliverablesNote: 'Opening capsule and closing sponsor segment completed.',
     memoTitle: 'Memo Siaran MUSIL Ep 119.pdf',
     memoUrl: '#memo-musil-119',
     memoComplete: true,
@@ -73,7 +84,7 @@ export const SEED_EPISODES: Omit<Episode, 'ownerId' | 'createdAt' | 'updatedAt'>
     producerName: 'Fauzana',
     clientName: 'Musolla Ar Raudhah',
     materialId: 'HD3L26000755 / HD6326001594',
-    deliverablesNote: 'Lower third kod QR derma pembangunan surau sepanjang segmen kedua.',
+    deliverablesNote: 'Lower third donation QR code overlay during segment two.',
     memoTitle: 'Memo Musolla Ar Raudhah Dis 2026.pdf',
     memoUrl: '#memo-raudhah-121',
     memoComplete: true,
@@ -123,7 +134,7 @@ export const SEED_EPISODES: Omit<Episode, 'ownerId' | 'createdAt' | 'updatedAt'>
     producerName: 'Fauzana',
     clientName: 'TV3',
     materialId: 'HD3L26000764 / HD6326001602',
-    deliverablesNote: 'Slot dalaman TV3 & TV9 — kapsul promosi siaran ulangan.',
+    deliverablesNote: 'TV3 & TV9 internal slot — repeat broadcast promo capsule.',
     memoTitle: 'Rundown Siaran Langsung TV3 Ep 123.pdf',
     memoUrl: '#memo-tv3-123',
     memoComplete: true,
@@ -148,7 +159,7 @@ export const SEED_EPISODES: Omit<Episode, 'ownerId' | 'createdAt' | 'updatedAt'>
     producerName: 'Shamsimar',
     clientName: 'Olive Jardin',
     materialId: 'HD3L26000711 / HD6326001530',
-    deliverablesNote: 'Bumper penaja Olive Jardin pada pembukaan dan penutup.',
+    deliverablesNote: 'Olive Jardin sponsor bumper at opening and closing.',
     memoTitle: 'BO Olive Jardin.pdf',
     memoUrl: '#memo-olive-124',
     memoComplete: true,
@@ -173,7 +184,7 @@ export const SEED_EPISODES: Omit<Episode, 'ownerId' | 'createdAt' | 'updatedAt'>
     producerName: 'Shamsimar',
     clientName: 'Mardhah',
     materialId: 'HD3L26000828 / HD6326001655',
-    deliverablesNote: 'Semakan pasca-produksi audio dan sari kata selesai.',
+    deliverablesNote: 'Audio post-production and subtitle review completed.',
     memoTitle: 'Memo Penyiaran Mardhah Ep 128.pdf',
     memoUrl: '#memo-mardhah-128',
     memoComplete: true,
@@ -184,7 +195,7 @@ export const SEED_CLIENTS: Omit<Client, 'ownerId' | 'createdAt' | 'updatedAt'>[]
   {
     id: 'client-al-bayan',
     name: 'Al Bayan',
-    broadcastDays: 'Selasa & Hujung Minggu',
+    broadcastDays: 'Tuesday & Weekend',
     totalSlots: 59,
     usedSlots: 52,
     status: 'active',
@@ -195,18 +206,18 @@ export const SEED_CLIENTS: Omit<Client, 'ownerId' | 'createdAt' | 'updatedAt'>[]
   {
     id: 'client-musolla-raudhah',
     name: 'Musolla Ar Raudhah',
-    broadcastDays: 'Rabu & Jumaat',
+    broadcastDays: 'Wednesday & Friday',
     totalSlots: 90,
     usedSlots: 76,
     status: 'active',
     deliverables: [],
-    notes: 'Baki sah hingga Mac 2027',
+    notes: 'Balance valid until March 2027',
     documents: [],
   },
   {
     id: 'client-olive-jardin',
     name: 'Olive Jardin',
-    broadcastDays: 'Rabu',
+    broadcastDays: 'Wednesday',
     totalSlots: 5,
     usedSlots: 5,
     status: 'done',
@@ -219,8 +230,8 @@ export const SEED_CLIENTS: Omit<Client, 'ownerId' | 'createdAt' | 'updatedAt'>[]
   },
 ];
 
-const MALAY_DAYS = ['Ahad', 'Isnin', 'Selasa', 'Rabu', 'Khamis', 'Jumaat', 'Sabtu'];
-const MALAY_MONTHS_SHORT = ['Jan', 'Feb', 'Mac', 'Apr', 'Mei', 'Jun', 'Jul', 'Ogos', 'Sep', 'Okt', 'Nov', 'Dis'];
+const EN_DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+const EN_MONTHS_SHORT = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
 export function parseLocalDate(isoDate: string): Date {
   const [y, m, d] = isoDate.split('-').map(Number);
@@ -229,17 +240,17 @@ export function parseLocalDate(isoDate: string): Date {
 
 export function formatMalayDayDate(isoDate: string): string {
   const date = parseLocalDate(isoDate);
-  const dayName = MALAY_DAYS[date.getDay()];
+  const dayName = EN_DAYS[date.getDay()];
   const dayNum = date.getDate();
-  const monthName = MALAY_MONTHS_SHORT[date.getMonth()];
+  const monthName = EN_MONTHS_SHORT[date.getMonth()];
   return `${dayName}, ${dayNum} ${monthName}`;
 }
 
 export function formatMalayFullDate(isoDate: string): string {
   const date = parseLocalDate(isoDate);
-  const dayName = MALAY_DAYS[date.getDay()];
+  const dayName = EN_DAYS[date.getDay()];
   const dayNum = date.getDate();
-  const monthName = MALAY_MONTHS_SHORT[date.getMonth()];
+  const monthName = EN_MONTHS_SHORT[date.getMonth()];
   const year = date.getFullYear();
   return `${dayName}, ${dayNum} ${monthName} ${year}`;
 }
@@ -247,14 +258,14 @@ export function formatMalayFullDate(isoDate: string): string {
 export function formatArchiveDate(isoDate: string): string {
   const date = parseLocalDate(isoDate);
   const dayNum = String(date.getDate()).padStart(2, '0');
-  const monthName = MALAY_MONTHS_SHORT[date.getMonth()];
+  const monthName = EN_MONTHS_SHORT[date.getMonth()];
   const year = date.getFullYear();
   return `${dayNum} ${monthName} ${year}`;
 }
 
 export function getMonthYearLabel(isoDate: string): string {
   const date = parseLocalDate(isoDate);
-  return `${MALAY_MONTHS_SHORT[date.getMonth()]} ${date.getFullYear()}`;
+  return `${EN_MONTHS_SHORT[date.getMonth()]} ${date.getFullYear()}`;
 }
 
 export function formatWeekRange(startIso: string): { start: string; end: string; label: string } {
@@ -270,9 +281,9 @@ export function formatWeekRange(startIso: string): { start: string; end: string;
   };
 
   const sDay = startDate.getDate();
-  const sMonth = MALAY_MONTHS_SHORT[startDate.getMonth()];
+  const sMonth = EN_MONTHS_SHORT[startDate.getMonth()];
   const eDay = endDate.getDate();
-  const eMonth = MALAY_MONTHS_SHORT[endDate.getMonth()];
+  const eMonth = EN_MONTHS_SHORT[endDate.getMonth()];
   const eYear = endDate.getFullYear();
 
   const label =
@@ -302,5 +313,5 @@ export function shiftMonth(yearMonth: string, delta: number): string {
 
 export function formatYearMonthLabel(yearMonth: string): string {
   const [y, m] = yearMonth.split('-').map(Number);
-  return `${MALAY_MONTHS_SHORT[(m || 1) - 1]} ${y}`;
+  return `${EN_MONTHS_SHORT[(m || 1) - 1]} ${y}`;
 }

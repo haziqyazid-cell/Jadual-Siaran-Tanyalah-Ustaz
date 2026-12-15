@@ -83,7 +83,7 @@ export const ClientsView: React.FC<ClientsViewProps> = ({
   const openCreateModal = () => {
     setEditingClient(null);
     setFormName('');
-    setFormDays('Selasa & Khamis');
+    setFormDays('Tuesday & Thursday');
     setFormTotalSlots(20);
     setFormUsedSlots(0);
     setFormDeliverables('');
@@ -161,10 +161,10 @@ export const ClientsView: React.FC<ClientsViewProps> = ({
       <header className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
           <h2 className="font-display text-2xl lg:text-[32px] lg:leading-[40px] font-bold text-on-surface">
-            Penjejak Client & Baki Slot
+            Client & Slot Tracker
           </h2>
           <p className="text-sm text-on-surface-variant mt-1">
-            Pantau kuota siaran, deliverables, dan dokumen memo penaja TV3 & TV9.
+            Monitor broadcast quotas, deliverables, and sponsor memo documents for TV3 & TV9.
           </p>
         </div>
         <div className="flex items-center gap-3">
@@ -174,35 +174,35 @@ export const ClientsView: React.FC<ClientsViewProps> = ({
             className="inline-flex items-center justify-center gap-2 bg-primary-container hover:bg-primary text-on-primary-container text-sm font-semibold px-4 py-2.5 rounded-lg transition-all duration-150 active:scale-[0.98] shrink-0 whitespace-nowrap"
           >
             <Plus className="w-4 h-4" />
-            <span>Tambah Client</span>
+            <span>Add Client</span>
           </button>
         </div>
       </header>
 
       {/* Quick KPI Strip */}
-      <section aria-label="Ringkasan Slot Client" className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+      <section aria-label="Client Slot Summary" className="grid grid-cols-2 lg:grid-cols-4 gap-4">
         <div className="bg-surface-container border border-outline-variant rounded-xl p-4">
-          <p className="text-xs font-semibold text-on-surface-variant">Client Aktif</p>
+          <p className="text-xs font-semibold text-on-surface-variant">Total Clients</p>
           <p className="font-display text-2xl font-bold text-on-surface mt-1 tabular-nums">
             {stats.totalCount}
           </p>
         </div>
         <div className="bg-surface-container border border-outline-variant rounded-xl p-4">
-          <p className="text-xs font-semibold text-on-surface-variant">Jumlah Baki Slot</p>
+          <p className="text-xs font-semibold text-on-surface-variant">Remaining Slots</p>
           <p className="font-display text-2xl font-bold text-tertiary mt-1 tabular-nums">
-            {stats.remainingSlots} Slot
+            {stats.remainingSlots} Slots
           </p>
         </div>
         <div className="bg-surface-container border border-outline-variant rounded-xl p-4">
-          <p className="text-xs font-semibold text-on-surface-variant">Slot Digunakan</p>
+          <p className="text-xs font-semibold text-on-surface-variant">Slots Used</p>
           <p className="font-display text-2xl font-bold text-primary mt-1 tabular-nums">
             {stats.usedSlots} / {stats.totalSlots}
           </p>
         </div>
         <div className="bg-surface-container border border-outline-variant rounded-xl p-4">
-          <p className="text-xs font-semibold text-on-surface-variant">Kempen Selesai</p>
+          <p className="text-xs font-semibold text-on-surface-variant">Completed Campaigns</p>
           <p className="font-display text-2xl font-bold text-secondary mt-1 tabular-nums">
-            {stats.doneCount} Client
+            {stats.doneCount} {stats.doneCount === 1 ? 'Client' : 'Clients'}
           </p>
         </div>
       </section>
@@ -215,16 +215,16 @@ export const ClientsView: React.FC<ClientsViewProps> = ({
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="Cari nama client atau dokumen..."
+            placeholder="Search client name or document..."
             className="w-full bg-surface-container-lowest border border-outline-variant rounded-lg pl-10 pr-4 py-2 text-sm text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:ring-2 focus:ring-primary-container focus:border-primary-container"
           />
         </div>
         <div className="flex items-center gap-2 overflow-x-auto pb-1 sm:pb-0">
           {(
             [
-              { id: 'all', label: `Semua (${stats.totalCount})` },
-              { id: 'active', label: `Aktif (${stats.activeCount})` },
-              { id: 'done', label: `Selesai (${stats.doneCount})` },
+              { id: 'all', label: `All (${stats.totalCount})` },
+              { id: 'active', label: `Active (${stats.activeCount})` },
+              { id: 'done', label: `Completed (${stats.doneCount})` },
             ] as const
           ).map((tab) => (
             <button
@@ -247,14 +247,14 @@ export const ClientsView: React.FC<ClientsViewProps> = ({
       {filteredClients.length === 0 ? (
         <div className="bg-surface-container border border-outline-variant rounded-xl p-10 text-center space-y-2">
           <p className="text-base font-semibold text-on-surface">
-            Tiada client ditemui
+            No clients found
           </p>
           <p className="text-sm text-on-surface-variant">
-            Cuba ubah carian anda atau tambah client penaja baharu.
+            Try adjusting your search query or add a new sponsor client.
           </p>
         </div>
       ) : (
-        <section aria-label="Senarai Client" className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+        <section aria-label="Client List" className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
           {filteredClients.map((client) => {
             const remaining = Math.max(0, client.totalSlots - client.usedSlots);
             const pct = Math.min(
@@ -276,25 +276,25 @@ export const ClientsView: React.FC<ClientsViewProps> = ({
                         type="button"
                         onClick={() => openEditModal(client)}
                         className="text-left font-display text-xl font-semibold text-on-surface hover:text-primary transition-colors"
-                        title="Klik untuk sunting kuota client"
+                        title="Click to edit client quota"
                       >
                         {client.name}
                       </button>
                       <div className="flex items-center gap-1.5 mt-1 text-on-surface-variant">
                         <Calendar className="w-4 h-4 shrink-0" />
                         <span className="text-xs">
-                          Hari Siaran: {client.broadcastDays || 'Fleksibel'}
+                          Broadcast Days: {client.broadcastDays || 'Flexible'}
                         </span>
                       </div>
                     </div>
                     {isDone ? (
                       <span className="inline-flex items-center gap-1 px-3 py-1 rounded-md text-xs font-semibold bg-secondary/15 text-secondary border border-secondary/30 shrink-0">
                         <CheckCircle2 className="w-3.5 h-3.5" />
-                        <span>Selesai</span>
+                        <span>Completed</span>
                       </span>
                     ) : (
                       <span className="inline-flex items-center px-3 py-1 rounded-md text-xs font-semibold bg-tertiary/15 text-tertiary border border-tertiary/30 shrink-0 tabular-nums">
-                        Baki {remaining} Slot
+                        {remaining} Slots Left
                       </span>
                     )}
                   </div>
@@ -303,10 +303,10 @@ export const ClientsView: React.FC<ClientsViewProps> = ({
                   <div className="bg-surface-container-low border border-outline-variant rounded-lg p-3.5 space-y-2">
                     <div className="flex items-center justify-between gap-2">
                       <span className="text-xs font-semibold text-on-surface-variant">
-                        Penggunaan Slot
+                        Slot Usage
                       </span>
                       <span className="text-sm font-semibold text-on-surface tabular-nums">
-                        {client.usedSlots} / {client.totalSlots} Slot Digunakan
+                        {client.usedSlots} / {client.totalSlots} Slots Used
                       </span>
                     </div>
                     <div className="w-full h-2.5 bg-surface-container-highest rounded-full overflow-hidden">
@@ -318,13 +318,13 @@ export const ClientsView: React.FC<ClientsViewProps> = ({
                       />
                     </div>
                     <div className="flex items-center justify-between text-xs text-on-surface-variant tabular-nums">
-                      <span>{pct}% selesai</span>
+                      <span>{pct}% completed</span>
                       <span
                         className={`font-medium ${
                           isDone ? 'text-secondary' : 'text-tertiary'
                         }`}
                       >
-                        {remaining} slot berbaki
+                        {remaining} slots remaining
                       </span>
                     </div>
                   </div>
@@ -349,12 +349,12 @@ export const ClientsView: React.FC<ClientsViewProps> = ({
                     </div>
                   )}
 
-                  {/* Note / Catatan */}
+                  {/* Notes */}
                   {client.notes && (
                     <div className="flex items-start gap-2.5 px-3 py-2.5 rounded-lg bg-primary/10 border border-primary/25">
                       <Info className="w-4 h-4 text-primary shrink-0 mt-0.5" />
                       <div>
-                        <p className="text-xs font-semibold text-primary">Catatan</p>
+                        <p className="text-xs font-semibold text-primary">Notes</p>
                         <p className="text-xs text-on-surface mt-0.5">{client.notes}</p>
                       </div>
                     </div>
@@ -363,7 +363,7 @@ export const ClientsView: React.FC<ClientsViewProps> = ({
                   {/* Documents */}
                   <div>
                     <p className="text-xs font-semibold text-on-surface-variant mb-2">
-                      Dokumen & Memo
+                      Documents & Memos
                     </p>
                     {client.documents.length > 0 ? (
                       <ul className="space-y-1.5">
@@ -393,7 +393,7 @@ export const ClientsView: React.FC<ClientsViewProps> = ({
                       </ul>
                     ) : (
                       <p className="text-xs text-on-surface-variant italic">
-                        Tiada dokumen PDF dimuat naik.
+                        No PDF document uploaded.
                       </p>
                     )}
                   </div>
@@ -407,7 +407,7 @@ export const ClientsView: React.FC<ClientsViewProps> = ({
                     className="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-surface-container-high hover:bg-surface-bright border border-outline-variant text-sm font-medium text-on-surface transition-colors whitespace-nowrap"
                   >
                     <Film className="w-4 h-4 shrink-0" />
-                    <span>Lihat Episod</span>
+                    <span>View Episodes</span>
                   </button>
                   <button
                     type="button"
@@ -420,7 +420,7 @@ export const ClientsView: React.FC<ClientsViewProps> = ({
                     className="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-primary-container hover:bg-primary text-sm font-semibold text-on-primary-container transition-colors whitespace-nowrap"
                   >
                     <FileText className="w-4 h-4 shrink-0" />
-                    <span>Buka Memo</span>
+                    <span>Open Memo</span>
                   </button>
                 </div>
               </article>
@@ -443,12 +443,12 @@ export const ClientsView: React.FC<ClientsViewProps> = ({
                 id="client-modal-title"
                 className="font-display text-xl font-semibold text-on-surface"
               >
-                {editingClient ? `Sunting Client: ${editingClient.name}` : 'Tambah Client Baharu'}
+                {editingClient ? `Edit Client: ${editingClient.name}` : 'Add New Client'}
               </h3>
               <button
                 type="button"
                 onClick={() => setIsClientModalOpen(false)}
-                aria-label="Tutup modal"
+                aria-label="Close modal"
                 className="p-1.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors"
               >
                 <X className="w-5 h-5" />
@@ -459,26 +459,26 @@ export const ClientsView: React.FC<ClientsViewProps> = ({
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label className="block text-xs font-semibold text-on-surface-variant mb-1.5">
-                    Nama Client <span className="text-error">*</span>
+                    Client Name <span className="text-error">*</span>
                   </label>
                   <input
                     type="text"
                     required
                     value={formName}
                     onChange={(e) => setFormName(e.target.value)}
-                    placeholder="cth: Al Bayan"
+                    placeholder="e.g., Al Bayan"
                     className="w-full bg-surface-container-lowest border border-outline-variant rounded-lg px-3 py-2 text-sm text-on-surface focus:outline-none focus:ring-2 focus:ring-primary-container"
                   />
                 </div>
                 <div>
                   <label className="block text-xs font-semibold text-on-surface-variant mb-1.5">
-                    Hari Siaran
+                    Broadcast Days
                   </label>
                   <input
                     type="text"
                     value={formDays}
                     onChange={(e) => setFormDays(e.target.value)}
-                    placeholder="cth: Selasa & Hujung Minggu"
+                    placeholder="e.g., Tuesday & Weekend"
                     className="w-full bg-surface-container-lowest border border-outline-variant rounded-lg px-3 py-2 text-sm text-on-surface focus:outline-none focus:ring-2 focus:ring-primary-container"
                   />
                 </div>
@@ -487,7 +487,7 @@ export const ClientsView: React.FC<ClientsViewProps> = ({
               <div className="grid grid-cols-2 gap-4">
                 <div>
                   <label className="block text-xs font-semibold text-on-surface-variant mb-1.5">
-                    Jumlah Kuota Slot
+                    Total Slot Quota
                   </label>
                   <input
                     type="number"
@@ -501,7 +501,7 @@ export const ClientsView: React.FC<ClientsViewProps> = ({
                 </div>
                 <div>
                   <label className="block text-xs font-semibold text-on-surface-variant mb-1.5">
-                    Slot Telah Digunakan
+                    Slots Used
                   </label>
                   <input
                     type="number"
@@ -517,13 +517,13 @@ export const ClientsView: React.FC<ClientsViewProps> = ({
 
               <div>
                 <label className="block text-xs font-semibold text-on-surface-variant mb-1.5">
-                  Deliverables (pisahkan dengan koma)
+                  Deliverables (comma-separated)
                 </label>
                 <input
                   type="text"
                   value={formDeliverables}
                   onChange={(e) => setFormDeliverables(e.target.value)}
-                  placeholder="cth: 6 Mins Integration, 10s Bottom Panel"
+                  placeholder="e.g., 6 Mins Integration, 10s Bottom Panel"
                   className="w-full bg-surface-container-lowest border border-outline-variant rounded-lg px-3 py-2 text-sm text-on-surface focus:outline-none focus:ring-2 focus:ring-primary-container"
                 />
               </div>
@@ -531,19 +531,19 @@ export const ClientsView: React.FC<ClientsViewProps> = ({
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label className="block text-xs font-semibold text-on-surface-variant mb-1.5">
-                    Nama Dokumen / Memo
+                    Document / Memo Title
                   </label>
                   <input
                     type="text"
                     value={formDocTitle}
                     onChange={(e) => setFormDocTitle(e.target.value)}
-                    placeholder="cth: SM - Client x TU 2026.pdf"
+                    placeholder="e.g., SM - Client x TU 2026.pdf"
                     className="w-full bg-surface-container-lowest border border-outline-variant rounded-lg px-3 py-2 text-sm text-on-surface focus:outline-none focus:ring-2 focus:ring-primary-container"
                   />
                 </div>
                 <div>
                   <label className="block text-xs font-semibold text-on-surface-variant mb-1.5">
-                    Pautan Memo (URL)
+                    Memo Link (URL)
                   </label>
                   <input
                     type="text"
@@ -557,13 +557,13 @@ export const ClientsView: React.FC<ClientsViewProps> = ({
 
               <div>
                 <label className="block text-xs font-semibold text-on-surface-variant mb-1.5">
-                  Catatan Tambahan
+                  Additional Notes
                 </label>
                 <input
                   type="text"
                   value={formNotes}
                   onChange={(e) => setFormNotes(e.target.value)}
-                  placeholder="cth: Baki sah hingga Mac 2027"
+                  placeholder="e.g., Balance valid until March 2027"
                   className="w-full bg-surface-container-lowest border border-outline-variant rounded-lg px-3 py-2 text-sm text-on-surface focus:outline-none focus:ring-2 focus:ring-primary-container"
                 />
               </div>
@@ -574,14 +574,14 @@ export const ClientsView: React.FC<ClientsViewProps> = ({
                   onClick={() => setIsClientModalOpen(false)}
                   className="px-4 py-2 rounded-lg bg-surface-container-high border border-outline-variant text-sm font-medium text-on-surface hover:bg-surface-bright"
                 >
-                  Batal
+                  Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={isSaving}
                   className="px-4 py-2 rounded-lg bg-primary-container text-on-primary-container text-sm font-semibold hover:bg-primary disabled:opacity-60"
                 >
-                  {isSaving ? 'Menyimpan...' : 'Simpan Client'}
+                  {isSaving ? 'Saving...' : 'Save Client'}
                 </button>
               </div>
             </form>
@@ -593,19 +593,19 @@ export const ClientsView: React.FC<ClientsViewProps> = ({
       <MemoPreviewModal
         isOpen={Boolean(memoTarget)}
         onClose={() => setMemoTarget(null)}
-        title={memoTarget ? `Memo Penajaan — ${memoTarget.client.name}` : ''}
+        title={memoTarget ? `Sponsorship Memo — ${memoTarget.client.name}` : ''}
         subtitle={
           memoTarget
-            ? `Hari Siaran: ${memoTarget.client.broadcastDays} · Baki ${Math.max(
+            ? `Broadcast Days: ${memoTarget.client.broadcastDays} · ${Math.max(
                 0,
                 memoTarget.client.totalSlots - memoTarget.client.usedSlots
-              )} Slot`
+              )} Slots Left`
             : undefined
         }
         documentName={
           memoTarget?.doc?.title ||
           memoTarget?.client.documents[0]?.title ||
-          'Tiada fail PDF dimuat naik untuk client ini.'
+          'No PDF file uploaded for this client.'
         }
         documentUrl={
           memoTarget?.doc?.url || memoTarget?.client.documents[0]?.url

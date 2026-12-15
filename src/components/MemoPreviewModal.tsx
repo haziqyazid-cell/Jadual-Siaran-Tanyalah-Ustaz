@@ -66,7 +66,7 @@ export const MemoPreviewModal: React.FC<MemoPreviewModalProps> = ({
           <button
             type="button"
             onClick={onClose}
-            aria-label="Tutup pratonton memo"
+            aria-label="Close memo preview"
             className="p-1.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors"
           >
             <X className="w-5 h-5" />
@@ -76,10 +76,10 @@ export const MemoPreviewModal: React.FC<MemoPreviewModalProps> = ({
         <div className="space-y-4">
           <div className="p-4 rounded-lg bg-surface-container-low border border-outline-variant space-y-2">
             <p className="text-xs font-semibold text-on-surface-variant">
-              Fail Dokumen & Memo Penajaan
+              Sponsorship Document & Memo File
             </p>
             <p className="text-sm font-medium text-on-surface break-all">
-              {documentName || 'Tiada nama fail direkodkan'}
+              {documentName || 'No file name recorded'}
             </p>
             {documentUrl && (
               <p className="text-xs font-mono text-primary break-all">
@@ -91,7 +91,7 @@ export const MemoPreviewModal: React.FC<MemoPreviewModalProps> = ({
           {deliverablesNote && (
             <div className="p-4 rounded-lg bg-surface-container-low border border-outline-variant space-y-1.5">
               <p className="text-xs font-semibold text-on-surface-variant">
-                Deliverables & Arahan CTA
+                Deliverables & CTA Notes
               </p>
               <p className="text-sm text-on-surface leading-relaxed">
                 {deliverablesNote}
@@ -109,12 +109,12 @@ export const MemoPreviewModal: React.FC<MemoPreviewModalProps> = ({
                 />
                 <div>
                   <p className="text-sm font-medium text-on-surface">
-                    Status Semakan Pematuhan
+                    Compliance Review Status
                   </p>
                   <p className="text-xs text-on-surface-variant">
                     {memoComplete
-                      ? 'Memo & skrip telah disahkan lengkap'
-                      : 'Memo & skrip memerlukan semakan lanjut'}
+                      ? 'Memo & script verified complete'
+                      : 'Memo & script require further review'}
                   </p>
                 </div>
               </div>
@@ -127,7 +127,7 @@ export const MemoPreviewModal: React.FC<MemoPreviewModalProps> = ({
                     : 'bg-primary-container text-on-primary-container hover:bg-primary'
                 }`}
               >
-                {memoComplete ? 'Disahkan Lengkap' : 'Tandakan Lengkap'}
+                {memoComplete ? 'Verified Complete' : 'Mark Complete'}
               </button>
             </div>
           )}
@@ -139,7 +139,7 @@ export const MemoPreviewModal: React.FC<MemoPreviewModalProps> = ({
             onClick={onClose}
             className="px-4 py-2 rounded-lg bg-surface-container-high border border-outline-variant text-sm font-medium text-on-surface hover:bg-surface-bright transition-colors"
           >
-            Tutup
+            Close
           </button>
           {hasExternalUrl ? (
             <a
@@ -149,7 +149,7 @@ export const MemoPreviewModal: React.FC<MemoPreviewModalProps> = ({
               className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-primary-container text-on-primary-container text-sm font-semibold hover:bg-primary transition-colors"
             >
               <ExternalLink className="w-4 h-4" />
-              <span>Buka Pautan Dokumen</span>
+              <span>Open Document Link</span>
             </a>
           ) : (
             <button
@@ -158,7 +158,7 @@ export const MemoPreviewModal: React.FC<MemoPreviewModalProps> = ({
               className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-primary-container text-on-primary-container text-sm font-semibold hover:bg-primary transition-colors"
             >
               <CheckCircle2 className="w-4 h-4" />
-              <span>Selesai Semakan</span>
+              <span>Done</span>
             </button>
           )}
         </div>

@@ -71,7 +71,6 @@ export const ScheduleView: React.FC<ScheduleViewProps> = ({
       a.dateMasihi.localeCompare(b.dateMasihi)
     );
     if (viewMode === 'mingguan') {
-      // Include episodes in active week, or if none match in this week, allow easy discovery
       return sorted.filter(
         (ep) => ep.dateMasihi >= weekInfo.start && ep.dateMasihi <= weekInfo.end
       );
@@ -79,7 +78,6 @@ export const ScheduleView: React.FC<ScheduleViewProps> = ({
     return sorted.filter((ep) => ep.dateMasihi.startsWith(activeMonth));
   }, [episodes, viewMode, weekInfo, activeMonth]);
 
-  // Metrics calculated from the full upcoming/active dataset or period
   const metrics = useMemo(() => {
     const source = periodEpisodes.length > 0 ? periodEpisodes : episodes;
     const belumCount = source.filter((e) => e.status === 'Belum Bersiaran').length;
@@ -102,9 +100,9 @@ export const ScheduleView: React.FC<ScheduleViewProps> = ({
   }, [periodEpisodes, statusFilter]);
 
   const filterLabels: Record<Exclude<StatusFilter, 'all'>, string> = {
-    belum: 'Belum Bersiaran',
-    rakam: 'Telah Rakam',
-    semakan: 'Perlu Semakan Dokumen',
+    belum: 'Unbroadcasted',
+    rakam: 'Recorded',
+    semakan: 'Needs Document Review',
   };
 
   const handlePrevPeriod = () => {
@@ -129,11 +127,11 @@ export const ScheduleView: React.FC<ScheduleViewProps> = ({
     setIsSubmitting(true);
     try {
       await onQuickCreateEpisode({
-        episodeNo: quickNo.trim() || 'Ep Baru',
+        episodeNo: quickNo.trim() || 'New Ep',
         broadcastType: quickType,
         title: quickTitle.trim(),
         dateMasihi: quickDate,
-        panelName: quickPanel.trim() || 'Panel Jemputan',
+        panelName: quickPanel.trim() || 'Guest Panelist',
         clientName: quickClient,
       });
       setQuickTitle('');
@@ -143,14 +141,12 @@ export const ScheduleView: React.FC<ScheduleViewProps> = ({
     }
   };
 
-  // Monthly calendar grid days
   const calendarDays = useMemo(() => {
     if (viewMode !== 'bulanan') return [];
     const [year, month] = activeMonth.split('-').map(Number);
     const firstDay = new Date(year, month - 1, 1);
     const lastDay = new Date(year, month, 0);
     const totalDays = lastDay.getDate();
-    // Monday = 0 ... Sunday = 6
     const startOffset = (firstDay.getDay() + 6) % 7;
     const cells: Array<{ dateIso: string | null; dayNum: number | null; items: Episode[] }> = [];
 
@@ -177,10 +173,10 @@ export const ScheduleView: React.FC<ScheduleViewProps> = ({
             </span>
           </div>
           <h2 className="font-display text-2xl lg:text-[32px] lg:leading-[40px] font-bold text-on-surface tracking-tight">
-            Jadual Siaran Tanyalah Ustaz
+            Tanyalah Ustaz Broadcast Schedule
           </h2>
           <p className="text-sm text-on-surface-variant mt-1">
-            Pemantauan slot siaran langsung, rakaman studio, dan status dokumen pematuhan TV3 & TV9.
+            Monitor live broadcast slots, studio recordings, and compliance document status for TV3 & TV9.
           </p>
         </div>
 
@@ -197,7 +193,7 @@ export const ScheduleView: React.FC<ScheduleViewProps> = ({
                   : 'text-on-surface-variant hover:text-on-surface'
               }`}
             >
-              Mingguan
+              Weekly
             </button>
             <button
               type="button"
@@ -208,7 +204,7 @@ export const ScheduleView: React.FC<ScheduleViewProps> = ({
                   : 'text-on-surface-variant hover:text-on-surface'
               }`}
             >
-              Bulanan
+              Monthly
             </button>
           </div>
 
@@ -217,7 +213,7 @@ export const ScheduleView: React.FC<ScheduleViewProps> = ({
             <button
               type="button"
               onClick={handlePrevPeriod}
-              aria-label={viewMode === 'mingguan' ? 'Minggu Sebelumnya' : 'Bulan Sebelumnya'}
+              aria-label={viewMode === 'mingguan' ? 'Previous Week' : 'Previous Month'}
               className="p-1 rounded hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface transition-colors"
             >
               <ChevronLeft className="w-4 h-4" />
@@ -231,7 +227,7 @@ export const ScheduleView: React.FC<ScheduleViewProps> = ({
             <button
               type="button"
               onClick={handleNextPeriod}
-              aria-label={viewMode === 'mingguan' ? 'Minggu Seterusnya' : 'Bulan Seterusnya'}
+              aria-label={viewMode === 'mingguan' ? 'Next Week' : 'Next Month'}
               className="p-1 rounded hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface transition-colors"
             >
               <ChevronRight className="w-4 h-4" />
@@ -245,13 +241,13 @@ export const ScheduleView: React.FC<ScheduleViewProps> = ({
             className="inline-flex items-center gap-2 bg-primary-container hover:bg-primary text-on-primary-container text-sm font-semibold px-4 py-2 rounded-lg transition-all duration-150 active:scale-[0.98] whitespace-nowrap"
           >
             <Plus className="w-4 h-4" />
-            <span>Tambah Episod</span>
+            <span>Add Episode</span>
           </button>
         </div>
       </header>
 
       {/* 3 Metric Summary Cards */}
-      <section aria-label="Ringkasan Status Siaran" className="grid grid-cols-1 md:grid-cols-3 gap-4 lg:gap-6">
+      <section aria-label="Broadcast Status Summary" className="grid grid-cols-1 md:grid-cols-3 gap-4 lg:gap-6">
         <button
           type="button"
           onClick={() => setStatusFilter((prev) => (prev === 'belum' ? 'all' : 'belum'))}
@@ -264,13 +260,13 @@ export const ScheduleView: React.FC<ScheduleViewProps> = ({
           <div className="flex items-start justify-between gap-4">
             <div>
               <p className="text-xs font-semibold text-on-surface-variant">
-                Belum Bersiaran ({metrics.belumCount})
+                Unbroadcasted ({metrics.belumCount})
               </p>
               <p className="font-display text-3xl font-bold text-primary mt-2 tabular-nums">
                 {metrics.belumCount}
               </p>
               <p className="text-xs text-on-surface-variant mt-1">
-                {viewMode === 'mingguan' ? 'Dijadualkan minggu ini' : 'Dijadualkan bulan ini'}
+                {viewMode === 'mingguan' ? 'Scheduled this week' : 'Scheduled this month'}
               </p>
             </div>
             <div className="w-11 h-11 rounded-xl bg-primary-container/15 border border-primary-container/30 flex items-center justify-center text-primary shrink-0">
@@ -291,13 +287,13 @@ export const ScheduleView: React.FC<ScheduleViewProps> = ({
           <div className="flex items-start justify-between gap-4">
             <div>
               <p className="text-xs font-semibold text-on-surface-variant">
-                Telah Rakam ({metrics.rakamCount})
+                Recorded ({metrics.rakamCount})
               </p>
               <p className="font-display text-3xl font-bold text-tertiary mt-2 tabular-nums">
                 {metrics.rakamCount}
               </p>
               <p className="text-xs text-on-surface-variant mt-1">
-                Sedia untuk pasca-produksi
+                Ready for post-production
               </p>
             </div>
             <div className="w-11 h-11 rounded-xl bg-tertiary-container/15 border border-tertiary-container/30 flex items-center justify-center text-tertiary shrink-0">
@@ -318,13 +314,13 @@ export const ScheduleView: React.FC<ScheduleViewProps> = ({
           <div className="flex items-start justify-between gap-4">
             <div>
               <p className="text-xs font-semibold text-on-surface-variant">
-                Perlu Semakan Dokumen ({metrics.semakanCount})
+                Needs Document Review ({metrics.semakanCount})
               </p>
               <p className="font-display text-3xl font-bold text-error mt-2 tabular-nums">
                 {metrics.semakanCount}
               </p>
               <p className="text-xs text-on-surface-variant mt-1">
-                Memo & skrip belum lengkap
+                Incomplete memo & script
               </p>
             </div>
             <div className="w-11 h-11 rounded-xl bg-error-container/25 border border-error/30 flex items-center justify-center text-error shrink-0">
@@ -339,12 +335,12 @@ export const ScheduleView: React.FC<ScheduleViewProps> = ({
         <div className="flex flex-wrap items-center gap-3">
           <h3 className="font-display text-xl font-semibold text-on-surface">
             {viewMode === 'mingguan'
-              ? 'Senarai Jadual (Isnin – Ahad)'
-              : `Kalendar Siaran (${formatYearMonthLabel(activeMonth)})`}
+              ? 'Schedule List (Mon – Sun)'
+              : `Broadcast Calendar (${formatYearMonthLabel(activeMonth)})`}
           </h3>
           {statusFilter !== 'all' && (
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-surface-container-high border border-outline-variant text-xs font-medium text-on-surface-variant">
-              <span>Tapisan: {filterLabels[statusFilter]}</span>
+              <span>Filter: {filterLabels[statusFilter]}</span>
               <button
                 type="button"
                 onClick={() => setStatusFilter('all')}
@@ -356,15 +352,15 @@ export const ScheduleView: React.FC<ScheduleViewProps> = ({
           )}
         </div>
         <span className="text-xs text-on-surface-variant tabular-nums">
-          {displayedEpisodes.length} episod dipaparkan
+          {displayedEpisodes.length} {displayedEpisodes.length === 1 ? 'episode' : 'episodes'} shown
         </span>
       </div>
 
-      {/* Monthly Grid View when Bulanan is active */}
+      {/* Monthly Grid View when Monthly is active */}
       {viewMode === 'bulanan' && (
         <section className="bg-surface-container border border-outline-variant rounded-xl overflow-hidden">
           <div className="grid grid-cols-7 bg-surface-container-low border-b border-outline-variant">
-            {['Isn', 'Sel', 'Rab', 'Kha', 'Jum', 'Sab', 'Ahd'].map((day) => (
+            {['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map((day) => (
               <div
                 key={day}
                 className="py-2.5 px-2 text-center text-xs font-semibold text-on-surface-variant"
@@ -425,10 +421,10 @@ export const ScheduleView: React.FC<ScheduleViewProps> = ({
         <div className="bg-surface-container border border-outline-variant rounded-xl p-10 text-center space-y-3">
           <Calendar className="w-10 h-10 text-on-surface-variant mx-auto" />
           <h4 className="font-display text-base font-semibold text-on-surface">
-            Tiada episod dijadualkan dalam tempoh ini
+            No episodes scheduled for this period
           </h4>
           <p className="text-sm text-on-surface-variant max-w-md mx-auto">
-            Cuba navigasi ke minggu 14 – 20 Dis 2026 atau tambah episod baharu ke dalam jadual siaran.
+            Navigate to the week of 14 – 20 Dec 2026 or add a new episode to the broadcast schedule.
           </p>
           <div className="flex items-center justify-center gap-3 pt-2">
             {weekStart !== '2026-12-14' && (
@@ -442,7 +438,7 @@ export const ScheduleView: React.FC<ScheduleViewProps> = ({
                 className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-surface-container-high border border-outline-variant text-sm font-medium text-on-surface hover:bg-surface-bright transition-colors"
               >
                 <RotateCcw className="w-4 h-4" />
-                <span>Kembali ke Dis 2026</span>
+                <span>Back to Dec 2026</span>
               </button>
             )}
             <button
@@ -451,7 +447,7 @@ export const ScheduleView: React.FC<ScheduleViewProps> = ({
               className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-primary-container text-on-primary-container text-sm font-semibold hover:bg-primary transition-colors"
             >
               <Plus className="w-4 h-4" />
-              <span>Tambah Episod</span>
+              <span>Add Episode</span>
             </button>
           </div>
         </div>
@@ -513,25 +509,25 @@ export const ScheduleView: React.FC<ScheduleViewProps> = ({
                     {!ep.memoComplete && (
                       <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-error-container/25 border border-error/40 text-xs font-semibold text-error">
                         <AlertTriangle className="w-3.5 h-3.5" />
-                        <span>Memo Belum Lengkap</span>
+                        <span>Incomplete Memo</span>
                       </span>
                     )}
                     {ep.status === 'Telah Bersiaran' && (
                       <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-secondary-container/15 border border-secondary/30 text-xs font-semibold text-secondary">
                         <CheckCircle2 className="w-3.5 h-3.5" />
-                        <span>Telah Bersiaran</span>
+                        <span>Broadcasted</span>
                       </span>
                     )}
                     {ep.status === 'Belum Bersiaran' && (
                       <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-primary-container/15 border border-primary-container/40 text-xs font-semibold text-primary">
                         <Clock className="w-3.5 h-3.5" />
-                        <span>Belum Bersiaran</span>
+                        <span>Unbroadcasted</span>
                       </span>
                     )}
                     {ep.status === 'Telah Rakam' && (
                       <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-tertiary-container/15 border border-tertiary/30 text-xs font-semibold text-tertiary">
                         <Video className="w-3.5 h-3.5" />
-                        <span>Telah Rakam</span>
+                        <span>Recorded</span>
                       </span>
                     )}
                   </div>
@@ -540,7 +536,7 @@ export const ScheduleView: React.FC<ScheduleViewProps> = ({
                 <div className="pt-4 grid grid-cols-1 lg:grid-cols-12 gap-4 items-start lg:items-center">
                   <div className="lg:col-span-5">
                     <p className="text-[11px] font-semibold text-on-surface-variant mb-1">
-                      Tajuk Episod
+                      Episode Topic
                     </p>
                     <h4 className="font-display text-lg font-semibold text-on-surface">
                       "{ep.title}"
@@ -550,7 +546,7 @@ export const ScheduleView: React.FC<ScheduleViewProps> = ({
                   <div className="lg:col-span-7 grid grid-cols-2 sm:grid-cols-4 gap-4">
                     <div>
                       <p className="text-[11px] font-semibold text-on-surface-variant mb-1">
-                        Panel
+                        Panelist
                       </p>
                       <div className="flex items-start gap-1.5">
                         <span className="text-sm font-medium text-on-surface">
@@ -559,7 +555,7 @@ export const ScheduleView: React.FC<ScheduleViewProps> = ({
                         {ep.tauliahStatus === 'Tauliah Sah' && (
                           <ShieldCheck
                             className="w-4 h-4 text-secondary shrink-0 mt-0.5"
-                            aria-label="Tauliah Sah"
+                            aria-label="Valid Tauliah"
                           />
                         )}
                       </div>
@@ -588,7 +584,7 @@ export const ScheduleView: React.FC<ScheduleViewProps> = ({
                         Client
                       </p>
                       <span className="inline-block px-2 py-0.5 rounded bg-surface-container-highest text-xs font-semibold text-on-surface">
-                        {ep.clientName || 'Dalaman'}
+                        {ep.clientName || 'Internal'}
                       </span>
                     </div>
                   </div>
@@ -599,7 +595,7 @@ export const ScheduleView: React.FC<ScheduleViewProps> = ({
         </section>
       )}
 
-      {/* Quick Add Episode Modal (faithful to Jadual_Siaran__Skrin_Utama_.html) */}
+      {/* Quick Add Episode Modal */}
       {isQuickModalOpen && (
         <div
           className="fixed inset-0 z-50 flex items-center justify-center bg-surface-container-lowest/80 backdrop-blur-sm p-4"
@@ -613,12 +609,12 @@ export const ScheduleView: React.FC<ScheduleViewProps> = ({
                 id="quick-episode-modal-title"
                 className="font-display text-xl font-semibold text-on-surface"
               >
-                Tambah Episod Baharu
+                Add New Episode
               </h3>
               <button
                 type="button"
                 onClick={() => setIsQuickModalOpen(false)}
-                aria-label="Tutup modal"
+                aria-label="Close modal"
                 className="p-1.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors"
               >
                 <X className="w-5 h-5" />
@@ -629,20 +625,20 @@ export const ScheduleView: React.FC<ScheduleViewProps> = ({
               <div className="grid grid-cols-2 gap-4">
                 <div>
                   <label className="block text-xs font-semibold text-on-surface-variant mb-1.5">
-                    No. Episod
+                    Episode No.
                   </label>
                   <input
                     type="text"
                     required
                     value={quickNo}
                     onChange={(e) => setQuickNo(e.target.value)}
-                    placeholder="cth: Ep 129"
+                    placeholder="e.g., Ep 129"
                     className="w-full bg-surface-container-lowest border border-outline-variant rounded-lg px-3 py-2 text-sm text-on-surface placeholder:text-outline focus:outline-none focus:ring-2 focus:ring-primary-container"
                   />
                 </div>
                 <div>
                   <label className="block text-xs font-semibold text-on-surface-variant mb-1.5">
-                    Jenis Siaran
+                    Broadcast Type
                   </label>
                   <select
                     value={quickType}
@@ -660,7 +656,7 @@ export const ScheduleView: React.FC<ScheduleViewProps> = ({
               <div className="grid grid-cols-2 gap-4">
                 <div>
                   <label className="block text-xs font-semibold text-on-surface-variant mb-1.5">
-                    Tarikh Siaran
+                    Broadcast Date
                   </label>
                   <input
                     type="date"
@@ -672,15 +668,15 @@ export const ScheduleView: React.FC<ScheduleViewProps> = ({
                 </div>
                 <div>
                   <label className="block text-xs font-semibold text-on-surface-variant mb-1.5">
-                    Client Penaja
+                    Sponsor Client
                   </label>
                   <select
                     value={quickClient}
                     onChange={(e) => setQuickClient(e.target.value)}
                     className="w-full bg-surface-container-lowest border border-outline-variant rounded-lg px-3 py-2 text-sm text-on-surface focus:outline-none focus:ring-2 focus:ring-primary-container"
                   >
-                    <option value="TV3">TV3 (Dalaman)</option>
-                    <option value="TV9">TV9 (Dalaman)</option>
+                    <option value="TV3">TV3 (Internal)</option>
+                    <option value="TV9">TV9 (Internal)</option>
                     {clients.map((c) => (
                       <option key={c.id} value={c.name}>
                         {c.name}
@@ -692,28 +688,28 @@ export const ScheduleView: React.FC<ScheduleViewProps> = ({
 
               <div>
                 <label className="block text-xs font-semibold text-on-surface-variant mb-1.5">
-                  Nama Panelis
+                  Panelist Name
                 </label>
                 <input
                   type="text"
                   required
                   value={quickPanel}
                   onChange={(e) => setQuickPanel(e.target.value)}
-                  placeholder="cth: Ustaz Mohd Hariri"
+                  placeholder="e.g., Ustaz Mohd Hariri"
                   className="w-full bg-surface-container-lowest border border-outline-variant rounded-lg px-3 py-2 text-sm text-on-surface placeholder:text-outline focus:outline-none focus:ring-2 focus:ring-primary-container"
                 />
               </div>
 
               <div>
                 <label className="block text-xs font-semibold text-on-surface-variant mb-1.5">
-                  Tajuk Episod
+                  Episode Topic
                 </label>
                 <input
                   type="text"
                   required
                   value={quickTitle}
                   onChange={(e) => setQuickTitle(e.target.value)}
-                  placeholder="Masukkan tajuk episod..."
+                  placeholder="Enter episode topic..."
                   className="w-full bg-surface-container-lowest border border-outline-variant rounded-lg px-3 py-2 text-sm text-on-surface placeholder:text-outline focus:outline-none focus:ring-2 focus:ring-primary-container"
                 />
               </div>
@@ -727,7 +723,7 @@ export const ScheduleView: React.FC<ScheduleViewProps> = ({
                   }}
                   className="text-xs font-semibold text-primary hover:underline"
                 >
-                  Buka Borang Lengkap (Dalil & Memo) →
+                  Open Full Form (Dalil & Memo) →
                 </button>
                 <div className="flex items-center gap-3">
                   <button
@@ -735,14 +731,14 @@ export const ScheduleView: React.FC<ScheduleViewProps> = ({
                     onClick={() => setIsQuickModalOpen(false)}
                     className="px-4 py-2 rounded-lg bg-surface-container-high border border-outline-variant text-sm font-medium text-on-surface hover:bg-surface-bright transition-colors"
                   >
-                    Batal
+                    Cancel
                   </button>
                   <button
                     type="submit"
                     disabled={isSubmitting}
                     className="px-4 py-2 rounded-lg bg-primary-container text-on-primary-container text-sm font-semibold hover:bg-primary disabled:opacity-60 transition-colors"
                   >
-                    {isSubmitting ? 'Menyimpan...' : 'Simpan Episod'}
+                    {isSubmitting ? 'Saving...' : 'Save Episode'}
                   </button>
                 </div>
               </div>

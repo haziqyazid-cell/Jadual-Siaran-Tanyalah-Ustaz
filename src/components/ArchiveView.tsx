@@ -109,9 +109,9 @@ export const ArchiveView: React.FC<ArchiveViewProps> = ({
     if (!id) return;
     try {
       await navigator.clipboard.writeText(id);
-      onShowToast('Material ID disalin ke papan klip!');
+      onShowToast('Material ID copied to clipboard!');
     } catch {
-      onShowToast('Gagal menyalin Material ID.');
+      onShowToast('Failed to copy Material ID.');
     }
   };
 
@@ -134,43 +134,45 @@ export const ArchiveView: React.FC<ArchiveViewProps> = ({
       <header className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div className="flex flex-col gap-1">
           <h2 className="font-display text-2xl lg:text-[32px] lg:leading-[40px] font-bold text-on-surface">
-            Arkib & Carian Pantas
+            Archive & Quick Search
           </h2>
           <p className="text-sm text-on-surface-variant">
-            Pangkalan data siaran TV3 & TV9 — carian pantas episod, panelis, client, dan Material ID.
+            TV3 & TV9 broadcast database — fast lookup for episodes, panelists, clients, and Material IDs.
           </p>
         </div>
         <div className="flex items-center gap-2 text-xs font-semibold text-on-surface-variant bg-surface-container px-3 py-1.5 rounded-lg border border-outline-variant self-start sm:self-auto tabular-nums">
           <Database className="w-4 h-4 text-secondary shrink-0" />
-          <span>{filteredEpisodes.length} rekod dipaparkan</span>
+          <span>
+            {filteredEpisodes.length} {filteredEpisodes.length === 1 ? 'record' : 'records'} shown
+          </span>
         </div>
       </header>
 
       {/* Wide Search Bar */}
-      <section aria-label="Carian Pantas" className="w-full">
+      <section aria-label="Quick Search" className="w-full">
         <div className="relative flex items-center w-full">
           <Search className="w-5 h-5 absolute left-4 text-on-surface-variant pointer-events-none" />
           <input
             type="search"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="Cari tajuk, panelis, client, atau Material ID..."
+            placeholder="Search topic, panelist, client, or Material ID..."
             className="w-full bg-surface-container-lowest border border-outline-variant rounded-lg pl-12 pr-4 py-3.5 text-base text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:ring-2 focus:ring-primary-container focus:border-primary-container transition-all"
           />
         </div>
       </section>
 
       {/* Filter Bar */}
-      <section aria-label="Penapis Rekod" className="flex flex-wrap items-center gap-2.5">
-        {/* Tahun/Bulan Filter */}
+      <section aria-label="Record Filters" className="flex flex-wrap items-center gap-2.5">
+        {/* Month/Year Filter */}
         <div className="relative">
           <select
-            aria-label="Tahun atau Bulan"
+            aria-label="Month or Year"
             value={filterMonth}
             onChange={(e) => setFilterMonth(e.target.value)}
             className="appearance-none bg-surface-container border border-outline-variant hover:border-outline rounded-lg pl-4 pr-9 py-2 text-xs font-semibold text-on-surface focus:outline-none focus:ring-2 focus:ring-primary-container cursor-pointer"
           >
-            <option value="all">Tahun/Bulan: Semua</option>
+            <option value="all">Month/Year: All</option>
             {monthOptions.map((m) => (
               <option key={m} value={m}>
                 {m}
@@ -183,28 +185,28 @@ export const ArchiveView: React.FC<ArchiveViewProps> = ({
         {/* Status Filter */}
         <div className="relative">
           <select
-            aria-label="Status Siaran"
+            aria-label="Broadcast Status"
             value={filterStatus}
             onChange={(e) => setFilterStatus(e.target.value)}
             className="appearance-none bg-surface-container border border-outline-variant hover:border-outline rounded-lg pl-4 pr-9 py-2 text-xs font-semibold text-on-surface focus:outline-none focus:ring-2 focus:ring-primary-container cursor-pointer"
           >
-            <option value="all">Status: Semua</option>
-            <option value="Belum Bersiaran">Belum Bersiaran</option>
-            <option value="Telah Rakam">Telah Rakam</option>
-            <option value="Telah Bersiaran">Telah Bersiaran</option>
+            <option value="all">Status: All</option>
+            <option value="Belum Bersiaran">Unbroadcasted</option>
+            <option value="Telah Rakam">Recorded</option>
+            <option value="Telah Bersiaran">Broadcasted</option>
           </select>
           <ChevronDown className="w-4 h-4 text-on-surface-variant absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" />
         </div>
 
-        {/* Jenis Filter */}
+        {/* Type Filter */}
         <div className="relative">
           <select
-            aria-label="Jenis Rakaman"
+            aria-label="Broadcast Type"
             value={filterType}
             onChange={(e) => setFilterType(e.target.value)}
             className="appearance-none bg-surface-container border border-outline-variant hover:border-outline rounded-lg pl-4 pr-9 py-2 text-xs font-semibold text-on-surface focus:outline-none focus:ring-2 focus:ring-primary-container cursor-pointer"
           >
-            <option value="all">Jenis: Semua</option>
+            <option value="all">Type: All</option>
             <option value="LIVE">Live</option>
             <option value="RECORDED">Recorded</option>
             <option value="REPEAT">Repeat</option>
@@ -221,7 +223,7 @@ export const ArchiveView: React.FC<ArchiveViewProps> = ({
             onChange={(e) => setFilterClient(e.target.value)}
             className="appearance-none bg-surface-container border border-outline-variant hover:border-outline rounded-lg pl-4 pr-9 py-2 text-xs font-semibold text-on-surface focus:outline-none focus:ring-2 focus:ring-primary-container cursor-pointer"
           >
-            <option value="all">Client: Semua</option>
+            <option value="all">Client: All</option>
             {clientOptions.map((c) => (
               <option key={c} value={c}>
                 {c}
@@ -239,14 +241,14 @@ export const ArchiveView: React.FC<ArchiveViewProps> = ({
             className="inline-flex items-center gap-1.5 text-xs font-semibold text-primary hover:text-on-surface px-3 py-2 rounded-lg hover:bg-surface-container-high transition-colors"
           >
             <X className="w-3.5 h-3.5" />
-            <span>Set Semula</span>
+            <span>Reset</span>
           </button>
         )}
       </section>
 
       {/* Crisp Dark Data Table */}
       <section
-        aria-label="Jadual Arkib Siaran"
+        aria-label="Broadcast Archive Table"
         className="bg-surface-container border border-outline-variant rounded-xl overflow-hidden"
       >
         <div className="overflow-x-auto">
@@ -257,19 +259,19 @@ export const ArchiveView: React.FC<ArchiveViewProps> = ({
                   scope="col"
                   className="py-3.5 px-4 text-xs font-semibold text-on-surface-variant tracking-wide whitespace-nowrap"
                 >
-                  Tarikh & Ep
+                  Date & Ep
                 </th>
                 <th
                   scope="col"
                   className="py-3.5 px-4 text-xs font-semibold text-on-surface-variant tracking-wide"
                 >
-                  Tajuk Episod
+                  Episode Topic
                 </th>
                 <th
                   scope="col"
                   className="py-3.5 px-4 text-xs font-semibold text-on-surface-variant tracking-wide"
                 >
-                  Panelis & Da'i
+                  Panelist & Da'i
                 </th>
                 <th
                   scope="col"
@@ -328,8 +330,8 @@ export const ArchiveView: React.FC<ArchiveViewProps> = ({
                         <button
                           type="button"
                           onClick={(e) => handleCopyMaterialId(e, ep.materialId)}
-                          title="Salin Material ID"
-                          aria-label={`Salin Material ID ${ep.materialId}`}
+                          title="Copy Material ID"
+                          aria-label={`Copy Material ID ${ep.materialId}`}
                           className="p-1.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-highest transition-colors"
                         >
                           <Copy className="w-4 h-4" />
@@ -344,19 +346,19 @@ export const ArchiveView: React.FC<ArchiveViewProps> = ({
                     {ep.status === 'Telah Bersiaran' && (
                       <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-semibold bg-secondary-container/20 text-secondary border border-secondary/30">
                         <CheckCircle2 className="w-3.5 h-3.5" />
-                        <span>Telah Bersiaran</span>
+                        <span>Broadcasted</span>
                       </span>
                     )}
                     {ep.status === 'Telah Rakam' && (
                       <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-semibold bg-tertiary-container/20 text-tertiary border border-tertiary/30">
                         <Video className="w-3.5 h-3.5" />
-                        <span>Telah Rakam</span>
+                        <span>Recorded</span>
                       </span>
                     )}
                     {ep.status === 'Belum Bersiaran' && (
                       <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-semibold bg-primary-container/20 text-primary border border-primary/30">
                         <Clock className="w-3.5 h-3.5" />
-                        <span>Belum Bersiaran</span>
+                        <span>Unbroadcasted</span>
                       </span>
                     )}
                   </td>
@@ -371,10 +373,10 @@ export const ArchiveView: React.FC<ArchiveViewProps> = ({
           <div className="flex flex-col items-center justify-center py-12 px-4 text-center">
             <SearchX className="w-10 h-10 text-on-surface-variant mb-2" />
             <p className="text-base font-semibold text-on-surface">
-              Tiada rekod ditemui
+              No records found
             </p>
             <p className="text-sm text-on-surface-variant mt-1">
-              Cuba ubah kata kunci carian atau penapis anda.
+              Try adjusting your search keywords or filters.
             </p>
             {hasActiveFilter && (
               <button
@@ -382,7 +384,7 @@ export const ArchiveView: React.FC<ArchiveViewProps> = ({
                 onClick={handleReset}
                 className="mt-4 px-4 py-2 rounded-lg bg-surface-container-high border border-outline-variant text-xs font-semibold text-primary hover:bg-surface-bright transition-colors"
               >
-                Set Semula Penapis
+                Reset Filters
               </button>
             )}
           </div>

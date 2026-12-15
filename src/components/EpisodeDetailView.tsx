@@ -17,7 +17,7 @@ import {
   Users,
 } from 'lucide-react';
 import type { Episode, EpisodeStatus } from '../types';
-import { formatMalayFullDate } from '../data/seedData';
+import { formatMalayFullDate, STATUS_DISPLAY_LABELS } from '../data/seedData';
 import { MemoPreviewModal } from './MemoPreviewModal';
 
 interface EpisodeDetailViewProps {
@@ -75,28 +75,28 @@ export const EpisodeDetailView: React.FC<EpisodeDetailViewProps> = ({
             className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-surface-container border border-outline-variant text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high text-sm font-medium transition-colors"
           >
             <ArrowLeft className="w-4 h-4" />
-            <span>Kembali</span>
+            <span>Back</span>
           </button>
 
           <div className="flex items-center gap-2.5">
             {confirmDelete ? (
               <div className="inline-flex items-center gap-2 bg-error-container/30 border border-error/40 rounded-lg px-3 py-1.5">
                 <span className="text-xs font-medium text-error">
-                  Padam episod ini?
+                  Delete this episode?
                 </span>
                 <button
                   type="button"
                   onClick={() => onDelete(episode.id)}
                   className="px-2.5 py-1 rounded bg-error text-on-error text-xs font-semibold hover:brightness-110"
                 >
-                  Ya, Padam
+                  Yes, Delete
                 </button>
                 <button
                   type="button"
                   onClick={() => setConfirmDelete(false)}
                   className="px-2.5 py-1 rounded bg-surface-container-high text-xs font-medium text-on-surface"
                 >
-                  Batal
+                  Cancel
                 </button>
               </div>
             ) : (
@@ -106,7 +106,7 @@ export const EpisodeDetailView: React.FC<EpisodeDetailViewProps> = ({
                 className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-surface-container border border-outline-variant text-on-surface-variant hover:text-error hover:border-error/50 text-sm font-medium transition-colors"
               >
                 <Trash2 className="w-4 h-4" />
-                <span>Padam</span>
+                <span>Delete</span>
               </button>
             )}
 
@@ -116,7 +116,7 @@ export const EpisodeDetailView: React.FC<EpisodeDetailViewProps> = ({
               className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-surface-container border border-outline-variant text-on-surface hover:bg-surface-container-high text-sm font-medium transition-colors"
             >
               <Edit className="w-4 h-4" />
-              <span>Sunting Episod</span>
+              <span>Edit Episode</span>
             </button>
           </div>
         </div>
@@ -158,7 +158,7 @@ export const EpisodeDetailView: React.FC<EpisodeDetailViewProps> = ({
         {/* Interactive Status Selector */}
         <div className="pt-2">
           <div
-            aria-label="Status Siaran"
+            aria-label="Broadcast Status"
             role="group"
             className="inline-flex flex-wrap items-center gap-1.5 p-1.5 rounded-xl bg-surface-container-low border border-outline-variant"
           >
@@ -175,7 +175,7 @@ export const EpisodeDetailView: React.FC<EpisodeDetailViewProps> = ({
                       : 'text-on-surface-variant hover:text-on-surface hover:bg-surface-container'
                   }`}
                 >
-                  {st}
+                  {STATUS_DISPLAY_LABELS[st]}
                 </button>
               );
             })}
@@ -187,13 +187,13 @@ export const EpisodeDetailView: React.FC<EpisodeDetailViewProps> = ({
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         {/* Left Column (Main) */}
         <div className="lg:col-span-7 xl:col-span-8 space-y-6">
-          {/* Card 1: Sinopsis & Rujukan Dalil */}
+          {/* Card 1: Synopsis & Dalil References */}
           <section className="bg-surface-container border border-outline-variant rounded-xl p-6 space-y-5">
             <div className="flex items-center justify-between border-b border-outline-variant/60 pb-4">
               <div className="flex items-center gap-2.5">
                 <BookOpen className="w-5 h-5 text-primary" />
                 <h3 className="font-display text-xl font-semibold text-on-surface">
-                  Sinopsis & Rujukan Dalil
+                  Synopsis & Dalil References
                 </h3>
               </div>
             </div>
@@ -203,7 +203,7 @@ export const EpisodeDetailView: React.FC<EpisodeDetailViewProps> = ({
                 synopsisParagraphs.map((para, idx) => <p key={idx}>{para}</p>)
               ) : (
                 <p className="italic text-outline">
-                  Tiada sinopsis dimasukkan lagi. Klik "Sunting Episod" untuk menambah kandungan.
+                  No synopsis added yet. Click "Edit Episode" to add content.
                 </p>
               )}
             </div>
@@ -211,7 +211,7 @@ export const EpisodeDetailView: React.FC<EpisodeDetailViewProps> = ({
             {/* Rujukan Dalil Box */}
             <div className="bg-surface-container-low border border-outline-variant/80 rounded-lg p-4 space-y-3">
               <p className="text-xs font-semibold text-primary tracking-wide">
-                Rujukan Al-Quran & Hadis
+                Quran & Hadith References
               </p>
               {episode.dalilReferences.length > 0 ? (
                 <ul className="space-y-2.5 text-sm text-on-surface-variant">
@@ -239,27 +239,27 @@ export const EpisodeDetailView: React.FC<EpisodeDetailViewProps> = ({
                 </ul>
               ) : (
                 <p className="text-xs text-on-surface-variant italic">
-                  Tiada rujukan dalil direkodkan.
+                  No dalil references recorded.
                 </p>
               )}
             </div>
           </section>
 
-          {/* Card 2: Krew & Panelis */}
+          {/* Card 2: Crew & Panelists */}
           <section className="bg-surface-container border border-outline-variant rounded-xl p-6 space-y-5">
             <div className="flex items-center gap-2.5 border-b border-outline-variant/60 pb-4">
               <Users className="w-5 h-5 text-primary" />
               <h3 className="font-display text-xl font-semibold text-on-surface">
-                Krew & Panelis
+                Crew & Panelists
               </h3>
             </div>
 
             <div className="divide-y divide-outline-variant/60">
-              {/* Panelis */}
+              {/* Panelist */}
               <div className="py-3.5 first:pt-0 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                 <div>
                   <p className="text-xs font-semibold text-on-surface-variant">
-                    Panelis
+                    Panelist
                   </p>
                   <p className="text-base font-semibold text-on-surface mt-0.5">
                     {episode.panelName}
@@ -268,12 +268,12 @@ export const EpisodeDetailView: React.FC<EpisodeDetailViewProps> = ({
                 {episode.tauliahStatus === 'Tauliah Sah' ? (
                   <span className="inline-flex items-center gap-1.5 self-start sm:self-center px-3 py-1 rounded-md bg-secondary-container/20 text-secondary border border-secondary/30 text-xs font-semibold">
                     <ShieldCheck className="w-4 h-4" />
-                    <span>Tauliah Sah</span>
+                    <span>Valid Tauliah</span>
                   </span>
                 ) : (
                   <span className="inline-flex items-center gap-1.5 self-start sm:self-center px-3 py-1 rounded-md bg-error-container/25 text-error border border-error/30 text-xs font-semibold">
                     <AlertCircle className="w-4 h-4" />
-                    <span>Tauliah Belum Lengkap</span>
+                    <span>Tauliah Incomplete</span>
                   </span>
                 )}
               </div>
@@ -307,21 +307,21 @@ export const EpisodeDetailView: React.FC<EpisodeDetailViewProps> = ({
 
         {/* Right Column (Sidebar) */}
         <div className="lg:col-span-5 xl:col-span-4 space-y-6">
-          {/* Card 1: Rekod Teknikal & Arkib */}
+          {/* Card 1: Technical & Archive Record */}
           <section className="bg-surface-container border border-outline-variant rounded-xl p-6 space-y-4">
             <div className="flex items-center gap-2.5 border-b border-outline-variant/60 pb-4">
               <Server className="w-5 h-5 text-primary" />
               <h3 className="font-display text-xl font-semibold text-on-surface">
-                Rekod Teknikal & Arkib
+                Technical & Archive Record
               </h3>
             </div>
             <div className="space-y-3">
               <p className="text-xs font-semibold text-on-surface-variant">
-                Material ID TV3 & TV9
+                TV3 & TV9 Material ID
               </p>
               <div className="flex items-center justify-between gap-3 p-3 rounded-lg bg-surface-container-low border border-outline-variant">
                 <code className="text-sm text-on-surface font-mono truncate tabular-nums">
-                  {episode.materialId || 'Belum Ditetapkan'}
+                  {episode.materialId || 'Not Assigned'}
                 </code>
                 {episode.materialId && (
                   <button
@@ -332,12 +332,12 @@ export const EpisodeDetailView: React.FC<EpisodeDetailViewProps> = ({
                     {copied ? (
                       <>
                         <Check className="w-3.5 h-3.5 text-secondary" />
-                        <span className="text-secondary">Disalin</span>
+                        <span className="text-secondary">Copied</span>
                       </>
                     ) : (
                       <>
                         <Copy className="w-3.5 h-3.5" />
-                        <span>Salin</span>
+                        <span>Copy</span>
                       </>
                     )}
                   </button>
@@ -346,12 +346,12 @@ export const EpisodeDetailView: React.FC<EpisodeDetailViewProps> = ({
             </div>
           </section>
 
-          {/* Card 2: Client & Dokumen Penajaan */}
+          {/* Card 2: Client & Sponsorship Documents */}
           <section className="bg-surface-container border border-outline-variant rounded-xl p-6 space-y-5">
             <div className="flex items-center gap-2.5 border-b border-outline-variant/60 pb-4">
               <FolderOpen className="w-5 h-5 text-primary" />
               <h3 className="font-display text-xl font-semibold text-on-surface">
-                Client & Dokumen Penajaan
+                Client & Sponsorship Documents
               </h3>
             </div>
 
@@ -361,7 +361,7 @@ export const EpisodeDetailView: React.FC<EpisodeDetailViewProps> = ({
                   Client
                 </p>
                 <p className="text-base font-semibold text-on-surface mt-0.5">
-                  {episode.clientName || 'Slot Dalaman TV3 / TV9'}
+                  {episode.clientName || 'TV3 / TV9 Internal Slot'}
                 </p>
               </div>
               <div>
@@ -369,7 +369,7 @@ export const EpisodeDetailView: React.FC<EpisodeDetailViewProps> = ({
                   Deliverables
                 </p>
                 <p className="text-sm text-on-surface mt-0.5 leading-relaxed">
-                  {episode.deliverablesNote || 'Tiada catatan deliverables khusus.'}
+                  {episode.deliverablesNote || 'No specific deliverables noted.'}
                 </p>
               </div>
 
@@ -382,12 +382,12 @@ export const EpisodeDetailView: React.FC<EpisodeDetailViewProps> = ({
                     </div>
                     <div className="min-w-0 flex-1">
                       <p className="text-sm font-medium text-on-surface break-all">
-                        {episode.memoTitle || 'Memo Penajaan Belum Dimuat Naik'}
+                        {episode.memoTitle || 'No Sponsorship Memo Uploaded'}
                       </p>
                       <p className="text-xs text-on-surface-variant mt-0.5">
                         {episode.memoComplete
-                          ? 'Dokumen Memo Penajaan · Lengkap'
-                          : 'Dokumen Memo Penajaan · Perlu Semakan'}
+                          ? 'Sponsorship Memo Document · Complete'
+                          : 'Sponsorship Memo Document · Needs Review'}
                       </p>
                     </div>
                   </div>
@@ -397,7 +397,7 @@ export const EpisodeDetailView: React.FC<EpisodeDetailViewProps> = ({
                     className="w-full inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg bg-primary-container text-on-primary-container text-sm font-semibold hover:brightness-110 transition-all"
                   >
                     <ExternalLink className="w-4 h-4" />
-                    <span>Buka Memo</span>
+                    <span>Open Memo</span>
                   </button>
                 </div>
               </div>
@@ -410,8 +410,8 @@ export const EpisodeDetailView: React.FC<EpisodeDetailViewProps> = ({
       <MemoPreviewModal
         isOpen={isMemoOpen}
         onClose={() => setIsMemoOpen(false)}
-        title={`Semakan Memo — ${episode.episodeNo}`}
-        subtitle={`${episode.clientName || 'Dalaman'} · ${episode.title}`}
+        title={`Memo Review — ${episode.episodeNo}`}
+        subtitle={`${episode.clientName || 'Internal'} · ${episode.title}`}
         documentName={episode.memoTitle}
         documentUrl={episode.memoUrl}
         deliverablesNote={episode.deliverablesNote}
