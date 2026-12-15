@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="ms"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Tambah / Sunting Episod — Arkib Siaran</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "inverse-surface": "#dae2fd",
+            "on-primary": "#002e6a",
+            "surface-bright": "#31394d",
+            "on-surface-variant": "#c2c6d6",
+            "surface": "#0b1326",
+            "surface-tint": "#adc6ff",
+            "secondary-container": "#00a572",
+            "on-secondary": "#003824",
+            "background": "#0b1326",
+            "surface-dim": "#0b1326",
+            "on-surface": "#dae2fd",
+            "primary-fixed-dim": "#adc6ff",
+            "secondary": "#4edea3",
+            "on-secondary-container": "#00311f",
+            "inverse-on-surface": "#283044",
+            "on-error-container": "#ffdad6",
+            "primary": "#adc6ff",
+            "surface-container-high": "#222a3d",
+            "on-tertiary-container": "#3e2400",
+            "tertiary-container": "#ca8100",
+            "outline": "#8c909f",
+            "tertiary": "#ffb95f",
+            "on-background": "#dae2fd",
+            "on-tertiary-fixed-variant": "#653e00",
+            "on-tertiary": "#472a00",
+            "surface-container": "#171f33",
+            "on-secondary-fixed": "#002113",
+            "secondary-fixed-dim": "#4edea3",
+            "surface-container-lowest": "#060e20",
+            "surface-container-highest": "#2d3449",
+            "on-secondary-fixed-variant": "#005236",
+            "on-primary-container": "#00285d",
+            "on-primary-fixed-variant": "#004395",
+            "outline-variant": "#424754",
+            "surface-container-low": "#131b2e",
+            "primary-container": "#4d8eff",
+            "error": "#ffb4ab",
+            "error-container": "#93000a",
+            "tertiary-fixed-dim": "#ffb95f",
+            "secondary-fixed": "#6ffbbe",
+            "on-tertiary-fixed": "#2a1700",
+            "on-primary-fixed": "#001a42",
+            "tertiary-fixed": "#ffddb8",
+            "on-error": "#690005",
+            "primary-fixed": "#d8e2ff",
+            "surface-variant": "#2d3449",
+            "inverse-primary": "#005ac2"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-xs": "0.25rem",
+            "margin-mobile": "1rem",
+            "space-sm": "0.5rem",
+            "space-lg": "1.5rem",
+            "margin": "2rem",
+            "space-md": "1rem",
+            "gutter": "1.5rem",
+            "space-xl": "2rem",
+            "gutter-mobile": "1rem"
+          },
+          "fontFamily": {
+            "label-sm": ["Inter"],
+            "headline-lg-mobile": ["Plus Jakarta Sans"],
+            "headline-lg": ["Plus Jakarta Sans"],
+            "headline-sm": ["Plus Jakarta Sans"],
+            "headline-md": ["Plus Jakarta Sans"],
+            "body-sm": ["Inter"],
+            "title-md": ["Inter"],
+            "label-lg": ["Inter"],
+            "body-md": ["Inter"],
+            "title-lg": ["Inter"],
+            "label-md": ["Inter"],
+            "body-lg": ["Inter"]
+          },
+          "fontSize": {
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.04em", "fontWeight": "600" }],
+            "headline-lg-mobile": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.015em", "fontWeight": "700" }],
+            "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "headline-sm": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+            "body-sm": ["12px", { "lineHeight": "18px", "fontWeight": "400" }],
+            "title-md": ["16px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "title-lg": ["18px", { "lineHeight": "26px", "fontWeight": "600" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      user-select: none;
+    }
+    input[type="date"]::-webkit-calendar-picker-indicator {
+      filter: invert(0.8);
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body-md text-body-md antialiased min-h-screen flex flex-col">
+<!-- Desktop SideNavBar -->
+<aside class="hidden lg:flex flex-col justify-between h-screen w-64 px-4 py-6 fixed left-0 top-0 z-40 bg-surface-container-low dark:bg-surface-container-low border-r border-outline-variant dark:border-outline-variant">
+<div class="space-y-8">
+<!-- Brand Header -->
+<div class="flex items-center gap-3 px-2">
+<div class="w-10 h-10 rounded-xl bg-primary-container/20 border border-primary/30 flex items-center justify-center text-primary shrink-0">
+<span class="material-symbols-outlined">broadcast_on_home</span>
+</div>
+<div class="min-w-0">
+<div class="text-title-lg font-title-lg font-bold text-on-surface dark:text-on-surface truncate">Arkib Siaran</div>
+<div class="text-body-sm font-body-sm text-on-surface-variant truncate">Tanyalah Ustaz Hub</div>
+</div>
+</div>
+<!-- Navigation Links -->
+<nav aria-label="Navigasi Utama" class="space-y-1.5">
+<a class="flex items-center gap-3 px-3 py-2.5 text-label-lg font-label-lg text-primary dark:text-primary font-semibold bg-surface-container-high dark:bg-surface-container-high rounded-lg transition-all duration-150 active:scale-98" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">calendar_month</span>
+<span>Jadual Siaran</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-label-lg font-label-lg text-on-surface-variant dark:text-on-surface-variant rounded-lg hover:bg-surface-container dark:hover:bg-surface-container hover:text-on-surface dark:hover:text-on-surface transition-all duration-150 active:scale-98" href="#">
+<span class="material-symbols-outlined">inventory_2</span>
+<span>Arkib &amp; Carian</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-label-lg font-label-lg text-on-surface-variant dark:text-on-surface-variant rounded-lg hover:bg-surface-container dark:hover:bg-surface-container hover:text-on-surface dark:hover:text-on-surface transition-all duration-150 active:scale-98" href="#">
+<span class="material-symbols-outlined">handshake</span>
+<span>Client &amp; Slot</span>
+</a>
+</nav>
+</div>
+<!-- Bottom CTA -->
+<div class="pt-4 border-t border-outline-variant">
+<button class="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-primary-container text-on-primary-container font-label-lg text-label-lg font-semibold hover:bg-primary transition-all duration-150 active:scale-98" type="button">
+<span>+ Tambah Episod</span>
+</button>
+</div>
+</aside>
+<!-- Mobile BottomNavBar -->
+<nav aria-label="Navigasi Mudah Alih" class="fixed bottom-0 left-0 w-full z-50 flex lg:hidden justify-around items-center px-2 h-16 bg-surface-container-low dark:bg-surface-container-low border-t border-outline-variant dark:border-outline-variant">
+<a class="flex flex-col items-center justify-center bg-primary-container dark:bg-primary-container text-on-primary-container dark:text-on-primary-container rounded-xl px-3 py-1 transition-all duration-150 active:scale-95" href="#">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">calendar_month</span>
+<span class="text-label-sm font-label-sm mt-0.5">Jadual Siaran</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-3 py-1 hover:bg-surface-container dark:hover:bg-surface-container hover:text-on-surface dark:hover:text-on-surface rounded-xl transition-all duration-150 active:scale-95" href="#">
+<span class="material-symbols-outlined text-[20px]">inventory_2</span>
+<span class="text-label-sm font-label-sm mt-0.5">Arkib &amp; Carian</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-3 py-1 hover:bg-surface-container dark:hover:bg-surface-container hover:text-on-surface dark:hover:text-on-surface rounded-xl transition-all duration-150 active:scale-95" href="#">
+<span class="material-symbols-outlined text-[20px]">handshake</span>
+<span class="text-label-sm font-label-sm mt-0.5">Client &amp; Slot</span>
+</a>
+</nav>
+<!-- Main Content Shell -->
+<div class="lg:pl-64 flex-1 flex flex-col min-h-screen pb-16 lg:pb-0">
+<!-- Main Canvas -->
+<main class="flex-1 w-full max-w-5xl mx-auto px-margin-mobile md:px-margin py-space-lg md:py-space-xl">
+<!-- Breadcrumb & Page Header -->
+<header class="mb-space-xl">
+<div class="flex items-center gap-2 text-label-md font-label-md text-on-surface-variant mb-2">
+<span>Jadual Siaran</span>
+<span class="material-symbols-outlined text-[16px]">chevron_right</span>
+<span class="text-primary">Rekod Episod</span>
+</div>
+<div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+<div>
+<h1 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface">Tambah / Sunting Episod</h1>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">Pengurusan rekod siaran, kandungan dalil, tauliah panelis, dan deliverables teknikal TV3 &amp; TV9.</p>
+</div>
+<div class="flex items-center gap-2 self-start sm:self-auto px-3 py-1.5 rounded-full bg-surface-container border border-outline-variant">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+<span class="font-label-md text-label-md text-on-surface-variant">Mod Studio Aktif</span>
+</div>
+</div>
+</header>
+<!-- Episode Form -->
+<form class="space-y-space-lg pb-24" id="episodeForm">
+<!-- Seksyen 1: Maklumat Siaran -->
+<section class="bg-surface-container border border-outline-variant rounded-xl p-6 space-y-6">
+<div class="flex items-center justify-between border-b border-outline-variant pb-4">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-lg bg-primary-container/15 border border-primary/30 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[20px]">calendar_today</span>
+</div>
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">1. Maklumat Siaran</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Tarikh siaran rasmi, nombor episod, jenis rakaman dan status semasa.</p>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<!-- Tarikh Masihi -->
+<div>
+<label class="block font-label-md text-label-md text-on-surface-variant mb-2" for="tarikhMasihi">Tarikh Masihi <span class="text-error">*</span></label>
+<input class="w-full bg-surface-container-lowest border border-outline-variant rounded-lg px-3.5 py-2.5 text-body-md font-body-md text-on-surface placeholder-outline focus:outline-none focus:ring-2 focus:ring-primary-container focus:border-primary-container transition-all" id="tarikhMasihi" name="tarikhMasihi" required="" type="date" value="2025-03-14"/>
+</div>
+<!-- Tarikh Hijrah -->
+<div>
+<label class="block font-label-md text-label-md text-on-surface-variant mb-2" for="tarikhHijrah">Tarikh Hijrah</label>
+<input class="w-full bg-surface-container-lowest border border-outline-variant rounded-lg px-3.5 py-2.5 text-body-md font-body-md text-on-surface placeholder-outline focus:outline-none focus:ring-2 focus:ring-primary-container focus:border-primary-container transition-all" id="tarikhHijrah" name="tarikhHijrah" placeholder="cth: 14 Ramadan 1446H" type="text" value="14 Ramadan 1446H"/>
+</div>
+<!-- No. Episod -->
+<div>
+<label class="block font-label-md text-label-md text-on-surface-variant mb-2" for="noEpisod">No. Episod <span class="text-error">*</span></label>
+<input class="w-full bg-surface-container-lowest border border-outline-variant rounded-lg px-3.5 py-2.5 text-body-md font-body-md text-on-surface placeholder-outline focus:outline-none focus:ring-2 focus:ring-primary-container focus:border-primary-container transition-all" id="noEpisod" name="noEpisod" placeholder="cth: TU-2025-042" required="" type="text" value="TU-2025-042"/>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2">
+<!-- Jenis (Radio Pills) -->
+<div>
+<span class="block font-label-md text-label-md text-on-surface-variant mb-2.5">Jenis Siaran</span>
+<div aria-label="Jenis Siaran" class="grid grid-cols-3 gap-2.5" role="radiogroup">
+<label class="cursor-pointer">
+<input checked="" class="peer sr-only" name="jenisSiaran" type="radio" value="Live"/>
+<div class="flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-lg bg-surface-container-lowest border border-outline-variant text-on-surface-variant font-label-lg text-label-lg peer-checked:bg-primary-container/20 peer-checked:border-primary peer-checked:text-primary transition-all">
+<span class="w-2 h-2 rounded-full bg-error"></span>
+<span>Live</span>
+</div>
+</label>
+<label class="cursor-pointer">
+<input class="peer sr-only" name="jenisSiaran" type="radio" value="Recorded"/>
+<div class="flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-lg bg-surface-container-lowest border border-outline-variant text-on-surface-variant font-label-lg text-label-lg peer-checked:bg-primary-container/20 peer-checked:border-primary peer-checked:text-primary transition-all">
+<span>Recorded</span>
+</div>
+</label>
+<label class="cursor-pointer">
+<input class="peer sr-only" name="jenisSiaran" type="radio" value="Repeat"/>
+<div class="flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-lg bg-surface-container-lowest border border-outline-variant text-on-surface-variant font-label-lg text-label-lg peer-checked:bg-primary-container/20 peer-checked:border-primary peer-checked:text-primary transition-all">
+<span>Repeat</span>
+</div>
+</label>
+</div>
+</div>
+<!-- Status Siaran -->
+<div>
+<span class="block font-label-md text-label-md text-on-surface-variant mb-2.5">Status Episod</span>
+<div aria-label="Status Episod" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5" role="radiogroup">
+<label class="cursor-pointer">
+<input checked="" class="peer sr-only" name="statusEpisod" type="radio" value="Belum Bersiaran"/>
+<div class="flex items-center justify-center px-3 py-2.5 rounded-lg bg-surface-container-lowest border border-outline-variant text-on-surface-variant font-label-md text-label-md peer-checked:bg-primary-container/20 peer-checked:border-primary peer-checked:text-primary transition-all text-center">
+                    Belum Bersiaran
+                  </div>
+</label>
+<label class="cursor-pointer">
+<input class="peer sr-only" name="statusEpisod" type="radio" value="Telah Rakam"/>
+<div class="flex items-center justify-center px-3 py-2.5 rounded-lg bg-surface-container-lowest border border-outline-variant text-on-surface-variant font-label-md text-label-md peer-checked:bg-tertiary/15 peer-checked:border-tertiary peer-checked:text-tertiary transition-all text-center">
+                    Telah Rakam
+                  </div>
+</label>
+<label class="cursor-pointer">
+<input class="peer sr-only" name="statusEpisod" type="radio" value="Telah Bersiaran"/>
+<div class="flex items-center justify-center px-3 py-2.5 rounded-lg bg-surface-container-lowest border border-outline-variant text-on-surface-variant font-label-md text-label-md peer-checked:bg-secondary/15 peer-checked:border-secondary peer-checked:text-secondary transition-all text-center">
+                    Telah Bersiaran
+                  </div>
+</label>
+</div>
+</div>
+</div>
+</section>
+<!-- Seksyen 2: Kandungan -->
+<section class="bg-surface-container border border-outline-variant rounded-xl p-6 space-y-6">
+<div class="flex items-center gap-3 border-b border-outline-variant pb-4">
+<div class="w-9 h-9 rounded-lg bg-primary-container/15 border border-primary/30 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[20px]">menu_book</span>
+</div>
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">2. Kandungan</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Tajuk perbincangan, sinopsis ringkas dan rujukan nas al-Quran / Hadis.</p>
+</div>
+</div>
+<div class="space-y-5">
+<div>
+<label class="block font-label-md text-label-md text-on-surface-variant mb-2" for="tajukEpisod">Tajuk Episod <span class="text-error">*</span></label>
+<input class="w-full bg-surface-container-lowest border border-outline-variant rounded-lg px-3.5 py-2.5 text-body-md font-body-md text-on-surface placeholder-outline focus:outline-none focus:ring-2 focus:ring-primary-container focus:border-primary-container transition-all" id="tajukEpisod" name="tajukEpisod" placeholder="Masukkan tajuk penuh episod..." required="" type="text" value="Adab Berpuasa &amp; Menjaga Lisan di Era Digital"/>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-on-surface-variant mb-2" for="sinopsisDalil">Sinopsis &amp; Rujukan Dalil</label>
+<textarea class="w-full bg-surface-container-lowest border border-outline-variant rounded-lg px-3.5 py-3 text-body-md font-body-md text-on-surface placeholder-outline focus:outline-none focus:ring-2 focus:ring-primary-container focus:border-primary-container transition-all resize-y" id="sinopsisDalil" name="sinopsisDalil" placeholder="Nyatakan sinopsis topik, poin utama perbincangan serta rujukan ayat al-Quran atau Hadis sahih..." rows="5">Mengupas kepentingan memelihara lisan dan adab bermedia sosial sepanjang bulan Ramadan. Rujukan utama: Hadis Riwayat al-Bukhari (No. 1903) tentang meninggalkan perkataan dusta dan perbuatan keji ketika berpuasa.</textarea>
+</div>
+</div>
+</section>
+<!-- Seksyen 3: Panelis & Krew -->
+<section class="bg-surface-container border border-outline-variant rounded-xl p-6 space-y-6">
+<div class="flex items-center gap-3 border-b border-outline-variant pb-4">
+<div class="w-9 h-9 rounded-lg bg-primary-container/15 border border-primary/30 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[20px]">groups</span>
+</div>
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">3. Panelis &amp; Krew</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Maklumat penceramah jemputan, status tauliah negeri serta krew penerbitan.</p>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<!-- Nama Panelis -->
+<div>
+<label class="block font-label-md text-label-md text-on-surface-variant mb-2" for="namaPanelis">Nama Panelis <span class="text-error">*</span></label>
+<input class="w-full bg-surface-container-lowest border border-outline-variant rounded-lg px-3.5 py-2.5 text-body-md font-body-md text-on-surface placeholder-outline focus:outline-none focus:ring-2 focus:ring-primary-container focus:border-primary-container transition-all" id="namaPanelis" name="namaPanelis" placeholder="cth: Ustaz Dato' Dr. Ahmad..." required="" type="text" value="Ustaz Mohd Hariri Mohamad Daud"/>
+</div>
+<!-- Status Tauliah -->
+<div>
+<label class="block font-label-md text-label-md text-on-surface-variant mb-2" for="statusTauliah">Status Tauliah</label>
+<select class="w-full bg-surface-container-lowest border border-outline-variant rounded-lg px-3.5 py-2.5 text-body-md font-body-md text-on-surface focus:outline-none focus:ring-2 focus:ring-primary-container focus:border-primary-container transition-all" id="statusTauliah" name="statusTauliah">
+<option selected="" value="Tauliah Sah">Tauliah Sah (Disemak)</option>
+<option value="Belum Lengkap">Belum Lengkap (Perlu Pengesahan)</option>
+</select>
+</div>
+<!-- Da'i -->
+<div>
+<label class="block font-label-md text-label-md text-on-surface-variant mb-2" for="namaDai">Da'i / Pengacara</label>
+<input class="w-full bg-surface-container-lowest border border-outline-variant rounded-lg px-3.5 py-2.5 text-body-md font-body-md text-on-surface placeholder-outline focus:outline-none focus:ring-2 focus:ring-primary-container focus:border-primary-container transition-all" id="namaDai" name="namaDai" placeholder="cth: Da'i Izzhar" type="text" value="Da'i Izzhar Nazri"/>
+</div>
+<!-- Producer -->
+<div>
+<label class="block font-label-md text-label-md text-on-surface-variant mb-2" for="namaProducer">Producer</label>
+<input class="w-full bg-surface-container-lowest border border-outline-variant rounded-lg px-3.5 py-2.5 text-body-md font-body-md text-on-surface placeholder-outline focus:outline-none focus:ring-2 focus:ring-primary-container focus:border-primary-container transition-all" id="namaProducer" name="namaProducer" placeholder="Nama penerbit bertugas" type="text" value="Hajah Noraini binti Ismail"/>
+</div>
+</div>
+</section>
+<!-- Seksyen 4: Client & Teknikal -->
+<section class="bg-surface-container border border-outline-variant rounded-xl p-6 space-y-6">
+<div class="flex items-center gap-3 border-b border-outline-variant pb-4">
+<div class="w-9 h-9 rounded-lg bg-primary-container/15 border border-primary/30 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[20px]">settings_input_component</span>
+</div>
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">4. Client &amp; Teknikal</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Penajaan slot, kod material penyiaran TV3/TV9, CTA dan dokumen pematuhan.</p>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<!-- Pilih Client -->
+<div>
+<label class="block font-label-md text-label-md text-on-surface-variant mb-2" for="pilihClient">Pilih Client</label>
+<select class="w-full bg-surface-container-lowest border border-outline-variant rounded-lg px-3.5 py-2.5 text-body-md font-body-md text-on-surface focus:outline-none focus:ring-2 focus:ring-primary-container focus:border-primary-container transition-all" id="pilihClient" name="pilihClient">
+<option value="">-- Tiada Tajaan (Slot Dalaman) --</option>
+<option selected="" value="Bank Islam">Bank Islam Malaysia Berhad</option>
+<option value="Tabung Haji">Lembaga Tabung Haji</option>
+<option value="Zakat Selangor">Lembaga Zakat Selangor</option>
+<option value="Al-Ikhsan">Al-Ikhsan Sports</option>
+</select>
+</div>
+<!-- Material ID TV3 & TV9 -->
+<div>
+<label class="block font-label-md text-label-md text-on-surface-variant mb-2" for="materialId">Material ID TV3 &amp; TV9</label>
+<input class="w-full bg-surface-container-lowest border border-outline-variant rounded-lg px-3.5 py-2.5 text-body-md font-body-md text-on-surface placeholder-outline focus:outline-none focus:ring-2 focus:ring-primary-container focus:border-primary-container transition-all" id="materialId" name="materialId" placeholder="cth: TV3-TU-042 / TV9-TU-042" type="text" value="TV3-TU25-042 / TV9-TU25-042"/>
+</div>
+</div>
+<!-- Catatan CTA / Deliverables -->
+<div>
+<label class="block font-label-md text-label-md text-on-surface-variant mb-2" for="catatanCta">Catatan CTA / Deliverables</label>
+<textarea class="w-full bg-surface-container-lowest border border-outline-variant rounded-lg px-3.5 py-2.5 text-body-md font-body-md text-on-surface placeholder-outline focus:outline-none focus:ring-2 focus:ring-primary-container focus:border-primary-container transition-all resize-y" id="catatanCta" name="catatanCta" placeholder="Sertakan arahan lower-third, QR kod sumbangan, atau keperluan penaja..." rows="3">Papar QR Kod Kempen Infak Ramadan pada minit ke-15 dan ke-40. Pastikan logo penaja di sudut kanan atas selama 10 saat selepas segmen rehat.</textarea>
+</div>
+<!-- Pautan Memo/Dokumen -->
+<div>
+<label class="block font-label-md text-label-md text-on-surface-variant mb-2">Pautan Memo / Dokumen (PDF)</label>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<input class="w-full bg-surface-container-lowest border border-outline-variant rounded-lg px-3.5 py-2.5 text-body-md font-body-md text-on-surface placeholder-outline focus:outline-none focus:ring-2 focus:ring-primary-container focus:border-primary-container transition-all" id="pautanDokumen" name="pautanDokumen" placeholder="https://drive.arkib.my/memo-tu-042.pdf" type="url"/>
+<label class="flex items-center justify-between px-4 py-2.5 rounded-lg bg-surface-container-lowest border border-dashed border-outline-variant hover:border-primary cursor-pointer transition-all" for="muatNaikPdf">
+<div class="flex items-center gap-2.5 min-w-0">
+<span class="material-symbols-outlined text-primary text-[20px]">upload_file</span>
+<span class="font-body-md text-body-md text-on-surface-variant truncate" id="fileNameLabel">Muat naik fail PDF...</span>
+</div>
+<span class="font-label-sm text-label-sm text-primary bg-primary-container/15 px-2.5 py-1 rounded">Pilih Fail</span>
+<input accept=".pdf" class="sr-only" id="muatNaikPdf" type="file"/>
+</label>
+</div>
+</div>
+</section>
+</form>
+</main>
+<!-- Sticky Footer -->
+<footer class="sticky bottom-16 lg:bottom-0 z-30 bg-surface-container-low/95 backdrop-blur border-t border-outline-variant px-margin-mobile md:px-margin py-4">
+<div class="max-w-5xl mx-auto flex items-center justify-between gap-4">
+<span class="hidden sm:inline-block font-body-sm text-body-sm text-on-surface-variant">
+          Semua perubahan akan diselaraskan ke sistem penjadualan TV3 &amp; TV9.
+        </span>
+<div class="flex items-center gap-3 w-full sm:w-auto justify-end">
+<button class="px-5 py-2.5 rounded-lg bg-surface-container border border-outline-variant text-on-surface font-label-lg text-label-lg hover:bg-surface-container-high transition-all duration-150 active:scale-98" onclick="window.history.back()" type="button">
+            Batal
+          </button>
+<button class="px-6 py-2.5 rounded-lg bg-primary-container text-on-primary-container font-label-lg text-label-lg font-semibold hover:bg-primary transition-all duration-150 active:scale-98 flex items-center gap-2" form="episodeForm" type="submit">
+<span class="material-symbols-outlined text-[18px]">save</span>
+<span>Simpan Episod</span>
+</button>
+</div>
+</div>
+</footer>
+</div>
+<!-- Toast Notification -->
+<div class="fixed top-6 right-6 z-50 hidden items-center gap-3 px-4 py-3 rounded-xl bg-surface-container-high border border-secondary/40 text-on-surface shadow-lg" id="toast">
+<span class="material-symbols-outlined text-secondary">check_circle</span>
+<span class="font-body-md text-body-md">Rekod episod berjaya disimpan ke Arkib Siaran.</span>
+</div>
+<script>
+    const fileInput = document.getElementById('muatNaikPdf');
+    const fileNameLabel = document.getElementById('fileNameLabel');
+    fileInput.addEventListener('change', (e) => {
+      if (e.target.files.length > 0) {
+        fileNameLabel.textContent = e.target.files[0].name;
+        fileNameLabel.classList.remove('text-on-surface-variant');
+        fileNameLabel.classList.add('text-on-surface');
+      }
+    });
+
+    const form = document.getElementById('episodeForm');
+    const toast = document.getElementById('toast');
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 3000);
+    });
+  </script>
+</body></html>

@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="ms"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Butiran Episod &amp; Semakan Dokumen — Arkib Siaran</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "inverse-surface": "#dae2fd",
+            "on-primary": "#002e6a",
+            "surface-bright": "#31394d",
+            "on-surface-variant": "#c2c6d6",
+            "surface": "#0b1326",
+            "surface-tint": "#adc6ff",
+            "secondary-container": "#00a572",
+            "on-secondary": "#003824",
+            "background": "#0b1326",
+            "surface-dim": "#0b1326",
+            "on-surface": "#dae2fd",
+            "primary-fixed-dim": "#adc6ff",
+            "secondary": "#4edea3",
+            "on-secondary-container": "#00311f",
+            "inverse-on-surface": "#283044",
+            "on-error-container": "#ffdad6",
+            "primary": "#adc6ff",
+            "surface-container-high": "#222a3d",
+            "on-tertiary-container": "#3e2400",
+            "tertiary-container": "#ca8100",
+            "outline": "#8c909f",
+            "tertiary": "#ffb95f",
+            "on-background": "#dae2fd",
+            "on-tertiary-fixed-variant": "#653e00",
+            "on-tertiary": "#472a00",
+            "surface-container": "#171f33",
+            "on-secondary-fixed": "#002113",
+            "secondary-fixed-dim": "#4edea3",
+            "surface-container-lowest": "#060e20",
+            "surface-container-highest": "#2d3449",
+            "on-secondary-fixed-variant": "#005236",
+            "on-primary-container": "#00285d",
+            "on-primary-fixed-variant": "#004395",
+            "outline-variant": "#424754",
+            "surface-container-low": "#131b2e",
+            "primary-container": "#4d8eff",
+            "error": "#ffb4ab",
+            "error-container": "#93000a",
+            "tertiary-fixed-dim": "#ffb95f",
+            "secondary-fixed": "#6ffbbe",
+            "on-tertiary-fixed": "#2a1700",
+            "on-primary-fixed": "#001a42",
+            "tertiary-fixed": "#ffddb8",
+            "on-error": "#690005",
+            "primary-fixed": "#d8e2ff",
+            "surface-variant": "#2d3449",
+            "inverse-primary": "#005ac2"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-xs": "0.25rem",
+            "margin-mobile": "1rem",
+            "space-sm": "0.5rem",
+            "space-lg": "1.5rem",
+            "margin": "2rem",
+            "space-md": "1rem",
+            "gutter": "1.5rem",
+            "space-xl": "2rem",
+            "gutter-mobile": "1rem"
+          },
+          "fontFamily": {
+            "label-sm": ["Inter"],
+            "headline-lg-mobile": ["Plus Jakarta Sans"],
+            "headline-lg": ["Plus Jakarta Sans"],
+            "headline-sm": ["Plus Jakarta Sans"],
+            "headline-md": ["Plus Jakarta Sans"],
+            "body-sm": ["Inter"],
+            "title-md": ["Inter"],
+            "label-lg": ["Inter"],
+            "body-md": ["Inter"],
+            "title-lg": ["Inter"],
+            "label-md": ["Inter"],
+            "body-lg": ["Inter"]
+          },
+          "fontSize": {
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.04em", "fontWeight": "600" }],
+            "headline-lg-mobile": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.015em", "fontWeight": "700" }],
+            "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "headline-sm": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+            "body-sm": ["12px", { "lineHeight": "18px", "fontWeight": "400" }],
+            "title-md": ["16px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "title-lg": ["18px", { "lineHeight": "26px", "fontWeight": "600" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }]
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-background text-on-background antialiased selection:bg-primary-container selection:text-on-primary-container min-h-screen">
+<!-- SideNavBar (Desktop) -->
+<aside class="hidden lg:flex flex-col justify-between h-screen w-64 px-4 py-6 fixed left-0 top-0 z-40 bg-surface-container-low dark:bg-surface-container-low border-r border-outline-variant dark:border-outline-variant">
+<div class="space-y-8">
+<!-- Brand Header -->
+<div class="flex items-center gap-3 px-2">
+<div class="w-10 h-10 rounded-xl bg-primary-container/20 border border-primary/30 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-primary" data-icon="live_tv">live_tv</span>
+</div>
+<div class="min-w-0">
+<p class="text-title-lg font-title-lg font-bold text-on-surface dark:text-on-surface truncate">Arkib Siaran</p>
+<p class="text-body-sm font-body-sm text-on-surface-variant truncate">Tanyalah Ustaz Hub</p>
+</div>
+</div>
+<!-- Navigation Links -->
+<nav aria-label="Navigasi Utama" class="space-y-1.5">
+<a class="flex items-center gap-3 px-3 py-2.5 text-label-lg font-label-lg text-primary dark:text-primary font-semibold bg-surface-container-high dark:bg-surface-container-high rounded-lg active:scale-98 transition-all duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="calendar_month" style="font-variation-settings: 'FILL' 1;">calendar_month</span>
+<span>Jadual Siaran</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-label-lg font-label-lg text-on-surface-variant dark:text-on-surface-variant rounded-lg hover:bg-surface-container dark:hover:bg-surface-container hover:text-on-surface dark:hover:text-on-surface active:scale-98 transition-all duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="inventory_2">inventory_2</span>
+<span>Arkib &amp; Carian</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-label-lg font-label-lg text-on-surface-variant dark:text-on-surface-variant rounded-lg hover:bg-surface-container dark:hover:bg-surface-container hover:text-on-surface dark:hover:text-on-surface active:scale-98 transition-all duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="handshake">handshake</span>
+<span>Client &amp; Slot</span>
+</a>
+</nav>
+</div>
+<!-- Bottom CTA -->
+<div class="pt-4 border-t border-outline-variant/50">
+<button class="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-primary-container text-on-primary-container font-label-lg text-label-lg font-semibold hover:brightness-110 active:scale-98 transition-all duration-150" type="button">
+<span>+ Tambah Episod</span>
+</button>
+</div>
+</aside>
+<!-- BottomNavBar (Mobile) -->
+<nav aria-label="Navigasi Mudah Alih" class="fixed bottom-0 left-0 w-full z-50 flex lg:hidden justify-around items-center px-2 h-16 bg-surface-container-low dark:bg-surface-container-low border-t border-outline-variant dark:border-outline-variant">
+<a class="flex flex-col items-center justify-center bg-primary-container dark:bg-primary-container text-on-primary-container dark:text-on-primary-container rounded-xl px-3 py-1 active:scale-95 transition-all duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="calendar_month" style="font-variation-settings: 'FILL' 1;">calendar_month</span>
+<span class="text-label-sm font-label-sm mt-0.5">Jadual Siaran</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-3 py-1 rounded-xl hover:bg-surface-container dark:hover:bg-surface-container hover:text-on-surface dark:hover:text-on-surface active:scale-95 transition-all duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="inventory_2">inventory_2</span>
+<span class="text-label-sm font-label-sm mt-0.5">Arkib &amp; Carian</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-3 py-1 rounded-xl hover:bg-surface-container dark:hover:bg-surface-container hover:text-on-surface dark:hover:text-on-surface active:scale-95 transition-all duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="handshake">handshake</span>
+<span class="text-label-sm font-label-sm mt-0.5">Client &amp; Slot</span>
+</a>
+</nav>
+<!-- Main Content Canvas -->
+<main class="lg:pl-64 pb-24 lg:pb-12">
+<div class="max-w-7xl mx-auto px-margin-mobile md:px-space-lg lg:px-margin pt-space-md md:pt-space-xl space-y-6">
+<!-- Top Action & Header Bar -->
+<header class="space-y-4">
+<div class="flex items-center justify-between gap-4">
+<button class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-surface-container border border-outline-variant text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high font-label-lg text-label-lg transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]" data-icon="arrow_back">arrow_back</span>
+<span>Kembali</span>
+</button>
+<button class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-surface-container border border-outline-variant text-on-surface hover:bg-surface-container-high font-label-lg text-label-lg transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]" data-icon="edit">edit</span>
+<span>Sunting Episod</span>
+</button>
+</div>
+<div class="space-y-2">
+<h1 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface tracking-tight">
+            Menuju Ramadan 2: Kelebihan &amp; Keistimewaan Puasa
+          </h1>
+<div class="flex flex-wrap items-center gap-2 text-body-md font-body-md text-on-surface-variant">
+<span>Ep 120</span>
+<span class="text-outline">•</span>
+<span>Selasa, 15 Dis 2026 (5 Rejab)</span>
+<span class="text-outline">•</span>
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-error-container/40 text-error border border-error/30 font-label-sm text-label-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-error animate-pulse"></span>
+              LIVE
+            </span>
+</div>
+</div>
+<!-- Interactive Status Selector (3 Pill Buttons) -->
+<div class="pt-2">
+<div aria-label="Status Siaran" class="inline-flex flex-wrap items-center gap-2 p-1.5 rounded-full bg-surface-container-low border border-outline-variant" role="group">
+<button class="status-pill px-4 py-1.5 rounded-full font-label-md text-label-md transition-all duration-150 bg-primary-container text-on-primary-container shadow-sm" data-status="belum" type="button">
+              Belum Bersiaran
+            </button>
+<button class="status-pill px-4 py-1.5 rounded-full font-label-md text-label-md transition-all duration-150 text-on-surface-variant hover:text-on-surface hover:bg-surface-container" data-status="rakam" type="button">
+              Telah Rakam
+            </button>
+<button class="status-pill px-4 py-1.5 rounded-full font-label-md text-label-md transition-all duration-150 text-on-surface-variant hover:text-on-surface hover:bg-surface-container" data-status="siar" type="button">
+              Telah Bersiaran
+            </button>
+</div>
+</div>
+</header>
+<!-- 2-Column Desktop Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-mobile md:gap-gutter items-start">
+<!-- Left Column (Main) -->
+<div class="lg:col-span-7 xl:col-span-8 space-y-6">
+<!-- Card 1: Sinopsis & Rujukan Dalil -->
+<section class="bg-surface-container border border-outline-variant rounded-xl p-6 space-y-5">
+<div class="flex items-center justify-between border-b border-outline-variant/60 pb-4">
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-primary text-[22px]" data-icon="menu_book">menu_book</span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Sinopsis &amp; Rujukan Dalil</h2>
+</div>
+</div>
+<div class="space-y-4 font-body-lg text-body-lg text-on-surface-variant leading-relaxed">
+<p>
+                Episod ini membincangkan persediaan rohani dan jasmani umat Islam menjelang ketibaan bulan Ramadan al-Mubarak. Fokus utama diberikan kepada pemahaman mendalam mengenai hikmah pensyariatan ibadah puasa bukan sekadar menahan lapar dan dahaga, tetapi sebagai madrasah penyucian jiwa (tazkiyatun nafs) serta benteng daripada hawa nafsu.
+              </p>
+<p>
+                Panelis turut mengupas keistimewaan khusus yang dikurniakan Allah SWT kepada orang yang berpuasa, termasuk keampunan dosa-dosa terdahulu, gandaan pahala tanpa batasan, serta kemuliaan memasuki syurga melalui pintu khas <span class="text-on-surface font-medium">Ar-Rayyan</span>.
+              </p>
+</div>
+<!-- Rujukan Dalil Box -->
+<div class="bg-surface-container-low border border-outline-variant/80 rounded-lg p-4 space-y-3">
+<p class="font-label-md text-label-md text-primary uppercase tracking-wider">Rujukan Al-Quran &amp; Hadis</p>
+<ul class="space-y-2.5 font-body-md text-body-md text-on-surface-variant">
+<li class="flex items-start gap-2.5">
+<span class="material-symbols-outlined text-secondary text-[18px] mt-0.5 shrink-0" data-icon="auto_stories">auto_stories</span>
+<span><strong class="text-on-surface">Surah Al-Baqarah, Ayat 183:</strong> Kewajipan berpuasa ke atas orang beriman sebagaimana umat terdahulu agar mencapai darjat takwa.</span>
+</li>
+<li class="flex items-start gap-2.5">
+<span class="material-symbols-outlined text-secondary text-[18px] mt-0.5 shrink-0" data-icon="auto_stories">auto_stories</span>
+<span><strong class="text-on-surface">Hadis Riwayat Bukhari &amp; Muslim:</strong> "Puasa itu adalah perisai..." serta ganjaran eksklusif pintu Ar-Rayyan bagi ahli puasa di hari kiamat.</span>
+</li>
+</ul>
+</div>
+</section>
+<!-- Card 2: Krew & Panelis -->
+<section class="bg-surface-container border border-outline-variant rounded-xl p-6 space-y-5">
+<div class="flex items-center gap-2.5 border-b border-outline-variant/60 pb-4">
+<span class="material-symbols-outlined text-primary text-[22px]" data-icon="groups">groups</span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Krew &amp; Panelis</h2>
+</div>
+<div class="divide-y divide-outline-variant/60">
+<!-- Panelis -->
+<div class="py-3.5 first:pt-0 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+<div>
+<p class="font-label-md text-label-md text-on-surface-variant">Panelis</p>
+<p class="font-title-md text-title-md text-on-surface mt-0.5">Ust Dr. Nur Mohammad Hadi Zahalan</p>
+</div>
+<span class="inline-flex items-center gap-1.5 self-start sm:self-center px-3 py-1 rounded-full bg-secondary-container/20 text-secondary border border-secondary/30 font-label-md text-label-md">
+<span class="material-symbols-outlined text-[16px]" data-icon="verified" style="font-variation-settings: 'FILL' 1;">verified</span>
+<span>Tauliah Sah</span>
+</span>
+</div>
+<!-- Da'i -->
+<div class="py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+<div>
+<p class="font-label-md text-label-md text-on-surface-variant">Da'i</p>
+<p class="font-title-md text-title-md text-on-surface mt-0.5">Hadhari &amp; Luqman</p>
+</div>
+</div>
+<!-- Producer -->
+<div class="py-3.5 last:pb-0 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+<div>
+<p class="font-label-md text-label-md text-on-surface-variant">Producer</p>
+<p class="font-title-md text-title-md text-on-surface mt-0.5">Shamsimar</p>
+</div>
+</div>
+</div>
+</section>
+</div>
+<!-- Right Column (Sidebar) -->
+<div class="lg:col-span-5 xl:col-span-4 space-y-6">
+<!-- Card 1: Rekod Teknikal & Arkib -->
+<section class="bg-surface-container border border-outline-variant rounded-xl p-6 space-y-4">
+<div class="flex items-center gap-2.5 border-b border-outline-variant/60 pb-4">
+<span class="material-symbols-outlined text-primary text-[22px]" data-icon="dns">dns</span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Rekod Teknikal &amp; Arkib</h2>
+</div>
+<div class="space-y-3">
+<p class="font-label-md text-label-md text-on-surface-variant">Material ID TV3 &amp; TV9</p>
+<div class="flex items-center justify-between gap-3 p-3 rounded-lg bg-surface-container-low border border-outline-variant">
+<code class="font-body-md text-body-md text-on-surface font-mono truncate" id="material-id-text">HD3L26000812 / HD6326001640</code>
+<button class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-container-high hover:bg-surface-bright text-primary font-label-md text-label-md shrink-0 transition-colors" id="copy-id-btn" type="button">
+<span class="material-symbols-outlined text-[16px]" data-icon="content_copy">content_copy</span>
+<span id="copy-id-label">Salin</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Card 2: Client & Dokumen Penajaan -->
+<section class="bg-surface-container border border-outline-variant rounded-xl p-6 space-y-5">
+<div class="flex items-center gap-2.5 border-b border-outline-variant/60 pb-4">
+<span class="material-symbols-outlined text-primary text-[22px]" data-icon="folder_shared">folder_shared</span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Client &amp; Dokumen Penajaan</h2>
+</div>
+<div class="space-y-4">
+<div>
+<p class="font-label-md text-label-md text-on-surface-variant">Client</p>
+<p class="font-title-md text-title-md text-on-surface mt-0.5">Al Bayan</p>
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface-variant">Deliverables</p>
+<p class="font-body-md text-body-md text-on-surface mt-0.5">6 Mins Integration, 10s Bottom Panel</p>
+</div>
+<!-- PDF Attachment -->
+<div class="pt-2">
+<div class="p-3.5 rounded-lg bg-surface-container-low border border-outline-variant space-y-3">
+<div class="flex items-start gap-3">
+<div class="w-9 h-9 rounded-lg bg-error-container/30 border border-error/30 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-error text-[20px]" data-icon="picture_as_pdf">picture_as_pdf</span>
+</div>
+<div class="min-w-0 flex-1">
+<p class="font-body-md text-body-md text-on-surface font-medium break-all">SM - PAB x TU 2026 (completed).pdf</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Dokumen Memo Penajaan</p>
+</div>
+</div>
+<a class="w-full inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg bg-primary-container text-on-primary-container font-label-lg text-label-lg font-semibold hover:brightness-110 transition-all" href="#">
+<span class="material-symbols-outlined text-[18px]" data-icon="open_in_new">open_in_new</span>
+<span>Buka Memo</span>
+</a>
+</div>
+</div>
+</div>
+</section>
+</div>
+</div>
+</div>
+</main>
+<script>
+    // Interactive Status Pill Selector
+    const statusPills = document.querySelectorAll('.status-pill');
+    statusPills.forEach(pill => {
+      pill.addEventListener('click', () => {
+        statusPills.forEach(btn => {
+          btn.classList.remove('bg-primary-container', 'text-on-primary-container', 'shadow-sm');
+          btn.classList.add('text-on-surface-variant', 'hover:text-on-surface', 'hover:bg-surface-container');
+        });
+        pill.classList.remove('text-on-surface-variant', 'hover:text-on-surface', 'hover:bg-surface-container');
+        pill.classList.add('bg-primary-container', 'text-on-primary-container', 'shadow-sm');
+      });
+    });
+
+    // Copy Material ID Micro-interaction
+    const copyBtn = document.getElementById('copy-id-btn');
+    const copyLabel = document.getElementById('copy-id-label');
+    const materialIdText = document.getElementById('material-id-text');
+
+    if (copyBtn && copyLabel && materialIdText) {
+      copyBtn.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(materialIdText.textContent.trim());
+          copyLabel.textContent = 'Disalin';
+          setTimeout(() => {
+            copyLabel.textContent = 'Salin';
+          }, 2000);
+        } catch (err) {
+          copyLabel.textContent = 'Salin';
+        }
+      });
+    }
+  </script>
+</body></html>

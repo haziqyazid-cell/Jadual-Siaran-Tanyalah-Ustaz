@@ -1,0 +1,8 @@
+{
+  "name": "Arkib Siaran — Tanyalah Ustaz Hub",
+  "description": "Sistem pemantauan jadual siaran, arkib episod, penjejak baki slot client, dan semakan dokumen pematuhan TV3 & TV9.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

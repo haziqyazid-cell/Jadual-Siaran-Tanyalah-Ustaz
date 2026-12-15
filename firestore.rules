@@ -1,0 +1,211 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global Safety Net: Default-deny catch-all
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // --- Reusable Primitives ---
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwnerUid(uid) {
+      return isVerifiedUser() && request.auth.uid == uid;
+    }
+
+    function isBoundedString(val, minLen, maxLen) {
+      return val is string && val.size() >= minLen && val.size() <= maxLen;
+    }
+
+    function isBoundedStringList(arr, maxItems) {
+      return arr is list
+        && arr.size() <= maxItems
+        && (arr.size() == 0 || (arr[0] is string && arr[0].size() <= 300));
+    }
+
+    function isValidDocumentList(arr, maxItems) {
+      return arr is list
+        && arr.size() <= maxItems
+        && (arr.size() == 0 || (
+          arr[0] is map
+          && arr[0].keys().hasAll(['title', 'type', 'url'])
+          && arr[0].keys().hasOnly(['title', 'type', 'url'])
+          && isBoundedString(arr[0].title, 1, 200)
+          && arr[0].type in ['pdf', 'tauliah']
+          && isBoundedString(arr[0].url, 0, 500)
+        ));
+    }
+
+    // --- Validation Blueprints ---
+    function isValidUserProfile(data) {
+      return data.keys().hasAll(['uid', 'displayName', 'email', 'seededDemo', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['uid', 'displayName', 'email', 'seededDemo', 'createdAt', 'updatedAt'])
+        && isValidId(data.uid)
+        && data.uid == request.auth.uid
+        && isBoundedString(data.displayName, 1, 120)
+        && isBoundedString(data.email, 3, 200)
+        && data.seededDemo is bool
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidEpisode(data) {
+      return data.keys().hasAll([
+          'ownerId', 'episodeNo', 'title', 'dateMasihi', 'dateHijrah',
+          'broadcastType', 'recordedDate', 'status', 'synopsis', 'dalilReferences',
+          'panelName', 'tauliahStatus', 'daiName', 'producerName', 'clientName',
+          'materialId', 'deliverablesNote', 'memoTitle', 'memoUrl', 'memoComplete',
+          'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId', 'episodeNo', 'title', 'dateMasihi', 'dateHijrah',
+          'broadcastType', 'recordedDate', 'status', 'synopsis', 'dalilReferences',
+          'panelName', 'tauliahStatus', 'daiName', 'producerName', 'clientName',
+          'materialId', 'deliverablesNote', 'memoTitle', 'memoUrl', 'memoComplete',
+          'createdAt', 'updatedAt'
+        ])
+        && isValidId(data.ownerId)
+        && data.ownerId == request.auth.uid
+        && isBoundedString(data.episodeNo, 1, 40)
+        && isBoundedString(data.title, 1, 220)
+        && isBoundedString(data.dateMasihi, 10, 20)
+        && data.dateMasihi.matches('^\\d{4}-\\d{2}-\\d{2}$')
+        && isBoundedString(data.dateHijrah, 0, 60)
+        && data.broadcastType in ['LIVE', 'RECORDED', 'REPEAT', 'STANDBY']
+        && isBoundedString(data.recordedDate, 0, 30)
+        && data.status in ['Belum Bersiaran', 'Telah Rakam', 'Telah Bersiaran']
+        && isBoundedString(data.synopsis, 0, 4000)
+        && isBoundedStringList(data.dalilReferences, 10)
+        && isBoundedString(data.panelName, 1, 160)
+        && data.tauliahStatus in ['Tauliah Sah', 'Belum Lengkap']
+        && isBoundedString(data.daiName, 0, 120)
+        && isBoundedString(data.producerName, 0, 120)
+        && isBoundedString(data.clientName, 0, 120)
+        && isBoundedString(data.materialId, 0, 120)
+        && isBoundedString(data.deliverablesNote, 0, 1000)
+        && isBoundedString(data.memoTitle, 0, 200)
+        && isBoundedString(data.memoUrl, 0, 500)
+        && data.memoComplete is bool
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidClient(data) {
+      return data.keys().hasAll([
+          'ownerId', 'name', 'broadcastDays', 'totalSlots', 'usedSlots',
+          'status', 'deliverables', 'notes', 'documents', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId', 'name', 'broadcastDays', 'totalSlots', 'usedSlots',
+          'status', 'deliverables', 'notes', 'documents', 'createdAt', 'updatedAt'
+        ])
+        && isValidId(data.ownerId)
+        && data.ownerId == request.auth.uid
+        && isBoundedString(data.name, 1, 140)
+        && isBoundedString(data.broadcastDays, 0, 120)
+        && data.totalSlots is int
+        && data.usedSlots is int
+        && data.totalSlots >= 1
+        && data.totalSlots <= 10000
+        && data.usedSlots >= 0
+        && data.usedSlots <= data.totalSlots
+        && data.status in ['active', 'done']
+        && isBoundedStringList(data.deliverables, 10)
+        && isBoundedString(data.notes, 0, 500)
+        && isValidDocumentList(data.documents, 10)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    // --- Collection Rules ---
+    match /users/{userId} {
+      allow get: if isValidId(userId) && isOwnerUid(userId);
+      allow list: if false;
+      allow create: if isValidId(userId)
+        && isOwnerUid(userId)
+        && isValidUserProfile(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isValidId(userId)
+        && isOwnerUid(userId)
+        && isValidUserProfile(incoming())
+        && incoming().uid == existing().uid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'email', 'seededDemo', 'updatedAt']);
+      allow delete: if false;
+    }
+
+    match /episodes/{episodeId} {
+      allow get: if isValidId(episodeId) && isVerifiedUser() && existing().ownerId == request.auth.uid;
+      allow list: if isVerifiedUser() && existing().ownerId == request.auth.uid;
+      allow create: if isValidId(episodeId)
+        && isVerifiedUser()
+        && isValidEpisode(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isValidId(episodeId)
+        && isVerifiedUser()
+        && existing().ownerId == request.auth.uid
+        && isValidEpisode(incoming())
+        && incoming().ownerId == existing().ownerId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt']) ||
+          incoming().diff(existing()).affectedKeys().hasOnly(['memoComplete', 'memoTitle', 'memoUrl', 'updatedAt']) ||
+          incoming().diff(existing()).affectedKeys().hasOnly([
+            'episodeNo', 'title', 'dateMasihi', 'dateHijrah', 'broadcastType',
+            'recordedDate', 'status', 'synopsis', 'dalilReferences', 'panelName',
+            'tauliahStatus', 'daiName', 'producerName', 'clientName', 'materialId',
+            'deliverablesNote', 'memoTitle', 'memoUrl', 'memoComplete', 'updatedAt'
+          ])
+        );
+      allow delete: if isValidId(episodeId) && isVerifiedUser() && existing().ownerId == request.auth.uid;
+    }
+
+    match /clients/{clientId} {
+      allow get: if isValidId(clientId) && isVerifiedUser() && existing().ownerId == request.auth.uid;
+      allow list: if isVerifiedUser() && existing().ownerId == request.auth.uid;
+      allow create: if isValidId(clientId)
+        && isVerifiedUser()
+        && isValidClient(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isValidId(clientId)
+        && isVerifiedUser()
+        && existing().ownerId == request.auth.uid
+        && isValidClient(incoming())
+        && incoming().ownerId == existing().ownerId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          incoming().diff(existing()).affectedKeys().hasOnly(['usedSlots', 'status', 'updatedAt']) ||
+          incoming().diff(existing()).affectedKeys().hasOnly(['documents', 'updatedAt']) ||
+          incoming().diff(existing()).affectedKeys().hasOnly([
+            'name', 'broadcastDays', 'totalSlots', 'usedSlots',
+            'status', 'deliverables', 'notes', 'documents', 'updatedAt'
+          ])
+        );
+      allow delete: if isValidId(clientId) && isVerifiedUser() && existing().ownerId == request.auth.uid;
+    }
+  }
+}
