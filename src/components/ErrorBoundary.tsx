@@ -28,20 +28,6 @@ export class ErrorBoundary extends React.Component<
 
   render() {
     if (this.state.hasError) {
-      let friendlyMessage =
-        'Sorry, a temporary connection or data processing issue occurred.';
-      try {
-        const parsed = JSON.parse(this.state.errorMessage);
-        if (parsed?.error?.includes('Missing or insufficient permissions')) {
-          friendlyMessage =
-            'Database access was denied by security rules. Please make sure you are signed in with a valid Google account.';
-        } else if (parsed?.error) {
-          friendlyMessage = parsed.error;
-        }
-      } catch {
-        // Non-JSON error message
-      }
-
       return (
         <div className="min-h-screen bg-surface text-on-surface flex items-center justify-center p-6">
           <div className="max-w-lg w-full bg-surface-container border border-outline-variant rounded-xl p-6 space-y-4">
@@ -59,7 +45,8 @@ export class ErrorBoundary extends React.Component<
               </div>
             </div>
             <p className="text-sm text-on-surface-variant leading-relaxed">
-              {friendlyMessage}
+              {this.state.errorMessage ||
+                'Sorry, a temporary issue occurred while rendering the workspace.'}
             </p>
             <button
               type="button"

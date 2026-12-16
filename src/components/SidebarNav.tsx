@@ -3,31 +3,20 @@ import {
   Archive,
   CalendarDays,
   Handshake,
-  LogIn,
-  LogOut,
   Plus,
   Tv,
 } from 'lucide-react';
-import type { User } from 'firebase/auth';
 
 interface SidebarNavProps {
   activeSection: 'schedule' | 'archive' | 'clients';
   onNavigate: (section: 'schedule' | 'archive' | 'clients') => void;
   onAddEpisode: () => void;
-  user: User | null;
-  authReady: boolean;
-  onSignIn: () => void;
-  onSignOut: () => void;
 }
 
 export const SidebarNav: React.FC<SidebarNavProps> = ({
   activeSection,
   onNavigate,
   onAddEpisode,
-  user,
-  authReady,
-  onSignIn,
-  onSignOut,
 }) => {
   const navItems: {
     id: 'schedule' | 'archive' | 'clients';
@@ -38,15 +27,6 @@ export const SidebarNav: React.FC<SidebarNavProps> = ({
     { id: 'archive', label: 'Archive & Search', icon: Archive },
     { id: 'clients', label: 'Clients & Slots', icon: Handshake },
   ];
-
-  const initials = user?.displayName
-    ? user.displayName
-        .split(' ')
-        .map((n) => n[0])
-        .slice(0, 2)
-        .join('')
-        .toUpperCase()
-    : 'AZ';
 
   return (
     <>
@@ -93,7 +73,7 @@ export const SidebarNav: React.FC<SidebarNavProps> = ({
           </nav>
         </div>
 
-        {/* Sidebar Footer CTA & Studio Auth */}
+        {/* Sidebar Footer CTA & Studio Profile */}
         <div className="pt-4 border-t border-outline-variant/60 space-y-3">
           <button
             type="button"
@@ -104,57 +84,18 @@ export const SidebarNav: React.FC<SidebarNavProps> = ({
             <span>Add Episode</span>
           </button>
 
-          <div className="flex items-center justify-between gap-2 px-2.5 py-2 rounded-lg bg-surface-container/70 border border-outline-variant/60">
-            <div className="flex items-center gap-2.5 min-w-0">
-              {user?.photoURL ? (
-                <img
-                  src={user.photoURL}
-                  alt={user.displayName || 'Studio Profile'}
-                  referrerPolicy="no-referrer"
-                  className="w-8 h-8 rounded-full object-cover shrink-0 border border-outline-variant"
-                />
-              ) : (
-                <div className="w-8 h-8 rounded-full bg-surface-container-highest flex items-center justify-center text-primary text-xs font-semibold shrink-0">
-                  {initials}
-                </div>
-              )}
-              <div className="min-w-0">
-                <p className="text-xs font-semibold text-on-surface truncate">
-                  {user ? user.displayName || 'Studio TV3 / TV9' : 'Studio TV3 / TV9'}
-                </p>
-                <p className="text-[11px] text-on-surface-variant truncate">
-                  {user
-                    ? 'Cloud Connected'
-                    : authReady
-                    ? 'Local Preview'
-                    : 'Checking Access...'}
-                </p>
-              </div>
+          <div className="flex items-center gap-3 px-2.5 py-2 rounded-lg bg-surface-container/70 border border-outline-variant/60">
+            <div className="w-8 h-8 rounded-full bg-surface-container-highest flex items-center justify-center text-primary text-xs font-semibold shrink-0">
+              AZ
             </div>
-
-            {authReady && (
-              user ? (
-                <button
-                  type="button"
-                  onClick={onSignOut}
-                  title="Sign Out"
-                  aria-label="Sign Out"
-                  className="p-1.5 rounded-lg text-on-surface-variant hover:text-error hover:bg-surface-container-high transition-colors shrink-0"
-                >
-                  <LogOut className="w-4 h-4" />
-                </button>
-              ) : (
-                <button
-                  type="button"
-                  onClick={onSignIn}
-                  title="Sign In with Google"
-                  aria-label="Sign In with Google"
-                  className="p-1.5 rounded-lg text-primary hover:bg-surface-container-high transition-colors shrink-0"
-                >
-                  <LogIn className="w-4 h-4" />
-                </button>
-              )
-            )}
+            <div className="min-w-0">
+              <p className="text-xs font-semibold text-on-surface truncate">
+                Studio TV3 / TV9
+              </p>
+              <p className="text-[11px] text-on-surface-variant truncate">
+                Archive Workspace
+              </p>
+            </div>
           </div>
         </div>
       </aside>

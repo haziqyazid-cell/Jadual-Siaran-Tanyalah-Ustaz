@@ -58,7 +58,7 @@ export type AppView =
   | { name: 'episode-form'; episodeId?: string; returnTo: 'schedule' | 'archive' | 'episode-detail' };
 
 /**
- * Validation boundaries synchronized verbatim with firebase-blueprint.json and firestore.rules
+ * Validation boundaries for episodes and clients
  */
 export const BLUEPRINT_LIMITS = {
   ID_PATTERN: /^[a-zA-Z0-9_-]+$/,

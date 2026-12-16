@@ -10,7 +10,7 @@ Aplikasi web untuk membantu pasukan penerbitan TV3 & TV9 mengurus jadual siaran,
 
 1. **Jadual Siaran (Mingguan & Bulanan)**
    - Pantau episod yang dijadualkan untuk minggu atau bulan semasa (lengkap dengan tarikh Masihi & Hijrah).
-   - Tapis episod dengan pantas mengikut status: **Belum Bersiaran**, **Telah Rakam**, atau **Perlu Semakan Dokumen**.
+   - Tapis episod dengan pantas mengikut status: **Unbroadcasted**, **Recorded**, atau **Needs Document Review**.
    - Tambah episod baharu terus daripada papan pemuka.
 
 2. **Arkib & Carian Pantas**
@@ -25,12 +25,11 @@ Aplikasi web untuk membantu pasukan penerbitan TV3 & TV9 mengurus jadual siaran,
 
 4. **Butiran Episod & Semakan Dokumen**
    - Baca sinopsis penuh dan rujukan dalil Al-Quran / Hadis bagi setiap episod.
-   - Semak maklumat krew (*Panelis*, *Da'i*, *Producer*) dan status **Tauliah Sah**.
+   - Semak maklumat krew (*Panelis*, *Da'i*, *Producer*) dan status **Tauliah**.
    - Tukar status siaran episod serta sahkan kelengkapan memo penajaan secara terus.
 
-5. **Simpanan Awan & Mod Pratonton**
-   - Boleh terus digunakan tanpa log masuk (data disimpan secara tempatan pada pelayar anda).
-   - Log masuk menggunakan akaun Google untuk menyimpan dan menyegerakkan data secara automatik melalui **Firebase Firestore**.
+5. **Simpanan Tempatan Automatik**
+   - Semua perubahan episod dan baki slot disimpan secara automatik di dalam pelayar (*localStorage*) tanpa perlu log masuk.
 
 ---
 
@@ -39,8 +38,6 @@ Aplikasi web untuk membantu pasukan penerbitan TV3 & TV9 mengurus jadual siaran,
 1. Klik pautan aplikasi di atas:  
    **https://ais-pre-aej7qlmbgv4krfgejs2f5g-1064242252125.asia-southeast1.run.app**
 2. Anda boleh terus meneroka jadual, mencari arkib, menyemak baki slot client, atau menambah episod baharu.
-3. Jika mahu data disimpan di awan (*cloud*), klik **Log Masuk Google** pada bar sisi atau bahagian atas skrin.
-4. Untuk pengguna baharu di mod awan, klik **Muat Data Contoh** bagi mengisi 7 episod dan 3 client contoh sebagai permulaan.
 
 ---
 
@@ -74,4 +71,4 @@ npm run build
 
 - **React + TypeScript + Vite** — Antaramuka pantas dan mesra pengguna (desktop & telefon pintar).
 - **Tailwind CSS** — Reka bentuk gelap moden yang selesa untuk kerja studio.
-- **Firebase Authentication & Firestore** — Log masuk Google dan penyimpanan data masa nyata.
+- **Browser Local Storage** — Penyimpanan data tempatan secara automatik tanpa kebergantungan pelayan luar.
